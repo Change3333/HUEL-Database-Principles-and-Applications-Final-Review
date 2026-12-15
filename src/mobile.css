@@ -1,0 +1,647 @@
+html,
+body {
+  overscroll-behavior-x: none;
+}
+html {
+  scroll-padding-bottom: 88px;
+}
+main {
+  padding-bottom: 92px;
+}
+button,
+summary,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  font-size: 16px;
+}
+button {
+  font-size: 14px;
+}
+.side .bottom {
+  padding-top: 15px;
+}
+.brand {
+  margin-bottom: 20px;
+}
+.nav button,
+.bottom button {
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
+button.sync-pill {
+  display: inline-flex;
+  border: 1px solid #cae4d7;
+  color: #076656;
+  background: #f0f8f3;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  gap: 7px;
+  padding: 7px 12px;
+  white-space: nowrap;
+  width: 100%;
+}
+button.sync-pill.alert {
+  background: #fff3e1;
+  color: #994521;
+  border-color: #efd3ac;
+}
+.phoneDock {
+  display: none;
+}
+.dhero {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(202px, 1fr);
+  align-items: center;
+  background: linear-gradient(117deg, #103e38 5%, #0a5b50 100%);
+  border-radius: 20px;
+  color: white;
+  padding: 34px 42px;
+  gap: 25px;
+}
+.hub {
+  max-width: 1080px;
+  margin: auto;
+}
+.cloudHead {
+  margin: 0 0 18px;
+}
+.cloudHead h2 {
+  font-weight: 720;
+  font-size: 26px;
+}
+.dhero h1 {
+  font-size: clamp(24px, 2.36vw, 34px);
+  margin: 7px 0 5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.dhero .dk {
+  font-size: 14px;
+  letter-spacing: 1.4px;
+  font-weight: 600;
+  color: #b2e7d5;
+}
+.dhero p {
+  color: #d7ede4;
+  font-size: 15px;
+  margin: 0 0 23px;
+  line-height: 1.7;
+}
+.dhero button {
+  padding: 9px 20px;
+  font-size: 15px;
+}
+.dhero .gold {
+  background: #ffdc92;
+  border-color: #ffdc92;
+  color: #163833;
+}
+.dhero .gold:hover {
+  background: #ffedae;
+}
+.dhero .ghost {
+  background: none;
+  color: white;
+  border-color: #79afa2;
+}
+.dhero .ghost:hover {
+  background: #16463f;
+  color: #fff;
+  border-color: white;
+}
+.dring {
+  background: conic-gradient(#ffdb90 var(--sweep), #428074 0);
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.dring > div {
+  position: relative;
+  background: #13564d;
+  width: 132px;
+  height: 132px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  flex-direction: column;
+}
+.dring b {
+  font:
+    650 40px/1.2 Consolas,
+    monospace;
+}
+.dring b small {
+  color: #e5f6f0;
+  font:
+    500 18px/1.2 Consolas,
+    monospace;
+}
+.dring span {
+  font-size: 14px;
+  color: #bbdfd6;
+}
+.pmeters,
+.hubgrid {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.hubline {
+  margin: 23px 0 10px;
+}
+.hubline h3 {
+  font-size: 19px;
+}
+.pmeters button {
+  border-radius: 14px;
+  padding: 18px 21px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 550;
+}
+.pmeters button > div {
+  font-size: 16px;
+  color: #55736c;
+  margin-top: 6px;
+}
+.pmeters button b {
+  color: #05685c;
+  font: 600 27px/1.33 Consolas;
+}
+.pmeters .bar > div {
+  background: #12836d;
+}
+.hubgrid {
+  grid-template-columns: 1fr 1fr;
+}
+.hubgrid button {
+  padding: 17px 20px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 14px;
+}
+.hubgrid button .ico {
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #e6f4ed;
+  color: #075f51;
+}
+.hubgrid button:nth-child(2) .ico {
+  background: #e9eef8;
+  color: #2c5378;
+}
+.hubgrid button:nth-child(3) .ico {
+  background: #fff1dd;
+  color: #92522e;
+}
+.hubgrid button:nth-child(4) .ico {
+  background: #eeedf7;
+  color: #585688;
+}
+.hubgrid strong {
+  font-size: 17px;
+}
+.hubgrid small {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+}
+.nextLesson {
+  margin-top: 21px;
+}
+.nextLesson h3 {
+  margin: 5px 0;
+}
+.hubmerge {
+  margin-top: 15px;
+}
+.moreList button {
+  min-height: 55px;
+  font-size: 16px;
+}
+button#otherRound {
+  display: block;
+  margin-bottom: 16px;
+  background: #f1f9ed;
+  width: 100%;
+}
+[hidden] {
+  display: none !important;
+}
+#pop {
+  max-height: calc(95dvh - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#pop details p {
+  line-height: 1.7;
+}
+.stem,
+.option,
+.schema,
+.card pre,
+.caption {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 960px) {
+  .side {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 7px;
+    padding: max(11px, env(safe-area-inset-top)) max(13px, env(safe-area-inset-right)) 11px
+      max(13px, env(safe-area-inset-left));
+  }
+  .brand {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand small,
+  .side .nav,
+  .side .bottom button:not(.sync-pill) {
+    display: none;
+  }
+  .side .bottom {
+    position: static;
+    padding: 0;
+    margin: 0;
+  }
+  .brand .logo {
+    width: 32px;
+    height: 32px;
+    padding: 4px;
+    border-radius: 10px;
+  }
+  .brand .logo .ico {
+    width: 22px;
+    height: 22px;
+  }
+  .brand strong {
+    font-size: 16px;
+  }
+  button.sync-pill {
+    border-radius: 16px;
+    padding: 6px 11px;
+    font-size: 13px;
+    gap: 5px;
+    border: 1px solid #d2e6da;
+  }
+  html {
+    scroll-padding-top: 65px;
+  }
+  .side {
+    border-bottom: 0;
+    padding-bottom: 6px;
+  }
+  .phoneDock {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: sticky;
+    top: 0;
+    z-index: 18;
+    background: #fffffff7;
+    backdrop-filter: blur(17px);
+    border-bottom: 1px solid #d9e5de;
+    padding: 3px max(9px, env(safe-area-inset-right)) 7px max(9px, env(safe-area-inset-left));
+    gap: 3px;
+  }
+  .phoneDock button {
+    border-radius: 10px;
+    border: 0;
+    color: #536d66;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    background: transparent;
+    padding: 3px 2px;
+    gap: 5px;
+    justify-content: center;
+    line-height: 1.55;
+    font-size: 14px;
+    font-weight: 600;
+    min-height: 43px;
+  }
+  .phoneDock button.tabactive {
+    color: #005f4e;
+    background: #e3f3eb;
+    font-weight: 700;
+  }
+  .phoneDock .ico {
+    width: 18px;
+    height: 18px;
+  }
+  .exam .phoneDock {
+    display: none;
+  }
+  .typing .phoneDock {
+    position: static;
+  }
+  main {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  .editor,
+  .notes,
+  input,
+  select,
+  textarea,
+  textarea.editor {
+    font-size: 16px !important;
+  }
+  button {
+    min-height: 40px;
+  }
+  button.little {
+    font-size: 14px;
+    padding: 7px 11px;
+  }
+  .nav .ico {
+    height: 20px;
+    width: 20px;
+  }
+  .option {
+    min-height: 53px;
+    font-size: 16px;
+  }
+  .cloudHead h2 {
+    font-size: 24px;
+  }
+  .cloudHead {
+    margin: 0 0 8px;
+  }
+  .dhero {
+    padding: 26px 25px;
+  }
+  .dring {
+    height: 120px;
+    width: 120px;
+  }
+  .dring > div {
+    height: 106px;
+    width: 106px;
+  }
+  .dring b {
+    font-size: 32px;
+  }
+  .hub .bar {
+    height: 5px;
+  }
+  .pmeters button {
+    padding: 13px 17px;
+  }
+  .toast,
+  .notice {
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+  .card .xhint,
+  .sub,
+  .caption,
+  .hubgrid small {
+    font-size: 14px;
+  }
+  .wrap > button {
+    white-space: normal;
+  }
+  .stem {
+    font-size: 17px;
+    line-height: 1.75;
+  }
+  .hero button,
+  .xtop button {
+    font-size: 14px;
+  }
+  .head {
+    gap: 9px;
+  }
+  .head h1 {
+    font-size: 23px;
+  }
+  .practicePage .head h1 {
+    font-size: 19px;
+  }
+  .practicePage .head .sub {
+    margin: 2px 0 0;
+    font-size: 14px;
+  }
+  .practicePage .head > button {
+    padding: 6px 9px;
+  }
+  .practicePage .head > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .practicePage .head .ico {
+    display: none;
+  }
+  .practicePage .head {
+    margin-bottom: 12px;
+  }
+  .practicePage .feedback .wrap {
+    gap: 8px;
+  }
+  .practicePage .tilebox {
+    min-width: 0;
+  }
+  .practicePage .feedback .wrap .pill {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+  #pop {
+    width: calc(100% - 26px);
+    padding: 19px;
+  }
+}
+@media (max-width: 620px) {
+  main {
+    padding-top: 10px;
+  }
+  .dhero {
+    display: block;
+    border-radius: 17px;
+    padding: 20px;
+  }
+  .dchart {
+    display: none;
+  }
+  .dhero h1 {
+    font-size: 24px;
+  }
+  .dhero .dk {
+    font-size: 13px;
+  }
+  .dhero p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 8px 0 14px;
+  }
+  .dhero button {
+    font-size: 15px;
+    padding: 8px 14px;
+    min-height: 44px;
+  }
+  .pmeters,
+  .hubgrid {
+    gap: 9px;
+  }
+  .pmeters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .pmeters button {
+    min-width: 0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px 11px;
+  }
+  .pmeters button span {
+    font-size: 13px;
+    letter-spacing: -0.2px;
+    display: block;
+    line-height: 1.4;
+  }
+  .pmeters button > div {
+    font:
+      14px Consolas,
+      monospace;
+  }
+  .pmeters button b {
+    font-size: 23px;
+  }
+  .pmeters .bar {
+    width: 100%;
+    margin-top: 9px;
+  }
+  .hubline {
+    margin: 16px 0 8px;
+  }
+  .hubline h3 {
+    font-size: 18px;
+  }
+  .hubgrid button {
+    display: block;
+    position: relative;
+    padding: 13px;
+    border-radius: 14px;
+  }
+  .hubgrid button .ico {
+    display: block;
+    width: 33px;
+    height: 33px;
+    padding: 7px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+  }
+  .hubgrid small {
+    font-size: 13.5px;
+    margin-top: 3px;
+  }
+  .hubgrid strong {
+    font-size: 16px;
+  }
+  .nextLesson {
+    margin-top: 13px;
+  }
+  .xentry {
+    font-size: 14px;
+  }
+  .sticky {
+    max-width: 100%;
+  }
+  .card {
+    border-radius: 13px;
+  }
+  .option {
+    padding: 12px;
+  }
+  .xhint summary {
+    font-size: 14px;
+  }
+  .xhint .note {
+    font-size: 14px;
+  }
+  .practicePage .card {
+    padding: 14px;
+  }
+  .practicePage .card .option {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .feedback {
+    font-size: 15px;
+  }
+  .practicePage .card .abc {
+    min-width: 28px;
+  }
+  .guide pre {
+    font-size: 14px;
+  }
+  .practicePage .tag,
+  .practicePage .bdg,
+  .practicePage .label {
+    font-size: 12px;
+  }
+}
+@media (max-width: 390px) {
+  main {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .brand strong {
+    font-size: 14px;
+  }
+  .pmeters button {
+    padding: 10px 8px;
+  }
+  .pmeters button b {
+    font-size: 21px;
+  }
+  .dhero .wrap {
+    gap: 6px;
+  }
+  .dhero button {
+    padding: 8px 11px;
+  }
+  .side {
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+  .brand .logo {
+    width: 27px;
+    height: 27px;
+  }
+  .hubgrid button {
+    padding: 12px;
+  }
+  .dhero h1 {
+    font-size: 23px;
+  }
+}
+@media (max-width: 365px) {
+  .phoneDock .ico {
+    display: none;
+  }
+}
+@media print {
+  .phoneDock,
+  .sync-pill {
+    display: none;
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "huel-database-final-review",
+  "version": "1.0.0",
+  "private": true,
+  "description": "河南财经政法大学《数据库原理与应用》期末复习资料与刷题工具（非官方）",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review.git"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:sync": "node scripts/build-sync.mjs",
+    "test": "node --test tests/*.test.cjs",
+    "check": "npm run build && npm test",
+    "format": "prettier --write \"src/**/*.{js,mjs,css}\" \"scripts/*.mjs\" \"tests/*.cjs\""
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.13",
+    "fflate": "0.8.4",
+    "jsqr": "1.4.0",
+    "qrcode": "1.5.4",
+    "sql.js": "1.13.0"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2"
+  }
+}

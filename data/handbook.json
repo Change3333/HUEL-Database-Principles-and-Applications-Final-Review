@@ -1,0 +1,90 @@
+[
+  {
+    "ch": 0,
+    "k": "七天安排",
+    "title": "一周怎样练完六章",
+    "lead": "按基础语法还记得、每天可以安排 5 小时来设计。先用一轮诊断决定哪里需要多花时间。",
+    "html": "<h3>按任务复习</h3><p>第 1 天恢复术语、关系运算和单表查询。第 2～3 天练连接、分组、子查询与更新。第 4 天集中写权限和约束。第 5 天手算候选码、范式和分解。最后两天用两套不同表结构的卷子检查迁移能力。</p><h3>先写再看</h3><p>手机上用十题小练巩固概念，电脑上从空白编辑框写 SQL。做错后给自己留一句短笔记，隔天遮住解析再做。题目和计时均为练习设计，课程安排以任课教师通知为准。</p>",
+    "task": "选一个最弱的章节，安排今天的第一轮练习。"
+  },
+  {
+    "ch": 1,
+    "k": "第 1 章",
+    "title": "先分清数据、软件和系统",
+    "lead": "先分清数据本身、管理数据的软件和整个系统，再用三级模式解释变化会影响谁。",
+    "html": "<h3>从选课这件事看四个名词</h3><table><tr><td>名词</td><td>定义</td><td>看到什么词就想到它</td></tr><tr><td>数据</td><td>描述事物的符号记录</td><td>92 是一门课的分数</td></tr><tr><td>数据库 DB</td><td>长期存储、有组织、可共享的数据集合</td><td>学生、课程、选课等数据</td></tr><tr><td>数据库管理系统 DBMS</td><td>管理数据库的系统软件，位于应用与操作系统之间</td><td>创建表、执行查询、控制访问</td></tr><tr><td>数据库系统 DBS</td><td>含数据库、管理软件、应用、硬件与人员等的整体</td><td>学校整套选课环境</td></tr></table><p><b>核心是 DBMS</b>。数据库管理员是人，缩写 DBA。DBMS 能定义对象、组织和存储数据、查询和更新、管理事务与运行、支持建库维护等。</p><h3>先看改变了哪一层</h3><table><tr><td>层次</td><td>回答的问题</td><td>典型线索</td></tr><tr><td>外模式，可多个</td><td>某类用户看见什么</td><td>学生只能看自己的成绩、局部视图</td></tr><tr><td>模式，一个</td><td>全库的逻辑结构是什么</td><td>学生表的字段、表间逻辑联系</td></tr><tr><td>内模式，一个</td><td>物理上怎样存、怎样访问</td><td>文件组织、索引、存储路径</td></tr></table><p><b>逻辑独立性</b>  全库逻辑结构改变，外模式尽量保持。调整“外模式／模式”映像。例如将一张表拆为两张，旧程序仍能通过原来的视图读取数据。</p><p><b>物理独立性</b>  存储方式变，模式尽量保持。调整“模式／内模式”映像。例如新建索引，原查询语句无需重写。</p><h3>再记三个常见辨析</h3><p><b>发展</b>  人工管理 → 文件系统 → 数据库系统。文件系统已能长期存数据，数据库阶段进一步提高共享性、独立性，降低冗余。</p><p><b>模型</b>  概念模型用来与用户交流。E-R 图矩形为实体、椭圆为属性、菱形为联系。关系模型属于逻辑模型。模型三要素是数据结构、数据操作和完整性约束。</p><p><b>联系</b>  一个部门有多名员工，每人只属于一个部门，是 1 对多。学生和课程是多对多，用中间表 SC 记录联系。</p>",
+    "task": "解释“改索引”和“将 Student 表拆开”分别影响哪条映像。"
+  },
+  {
+    "ch": 2,
+    "k": "第 2 章",
+    "title": "用集合想清楚查哪些人",
+    "lead": "先画一张小表。甲选 C1、C2，乙只选 C2，丙完全没选。一个反例足以纠正两种常见错误。",
+    "html": "<h3>表、关系和码</h3><p>关系模式是表的结构及约束，关系是某一时刻的元组集合。纯关系中元组不重复，行列次序不改变含义。元组是行，属性是列，域是取值范围，目是列数，基数是行数。</p><p><b>超码</b>能唯一标识行。<b>候选码</b>是去掉任一属性都不行的超码。<b>主码</b>是选定的一个候选码。<b>主属性</b>属于任意候选码。外码表达参照关系，不要求在子表唯一。</p><h3>五个基本运算和三个派生运算</h3><table><tr><td>符号</td><td>做什么</td><td>闭卷时先查哪一点</td></tr><tr><td>σ 选择</td><td>按条件取行</td><td>列数不变，行数可不变</td></tr><tr><td>π 投影</td><td>取列，集合语义自动去重</td><td>SQL 要用 DISTINCT 明确去重</td></tr><tr><td>∪ 并、− 差</td><td>至少在一个集合里、在左不在右</td><td>并、交、差需列数相同且对应域相容</td></tr><tr><td>× 笛卡儿积</td><td>所有可能的配对</td><td>行数相乘，列数相加</td></tr><tr><td>∩ 交</td><td>同时属于两边</td><td>两边必须先投影到同一种对象</td></tr><tr><td>连接</td><td>挑出符合条件的配对</td><td>自然连接匹配全部同名列，公共列只留一份</td></tr><tr><td>÷ 除</td><td>覆盖所有指定项</td><td>允许额外多选，等价于找不到遗漏</td></tr></table><h3>把“都选”和“没选”放在一起比较</h3><p><b>两门都选</b>  甲是正确结果。记 A 为选 C1 的学号集合，B 为选 C2 的学号集合。求 A ∩ B。对同一行要求 Cno 既为 C1 又为 C2，永远为假。写法见 B6。</p><p><b>没有选 C1</b>  乙和丙都应出现。先算全部学生学号减去 A，再与 Student 自然连接取姓名。只写 <code>Cno &lt;&gt; 'C1'</code> 会把甲的 C2 记录误收进来，还会漏掉丙。</p><p class=\"tip\">题目要学号和姓名，就不能只对一列学号直接投影出姓名。先找人，再向 Student 取姓名。第 5 页把这两个想法翻成 SQL。</p>",
+    "task": "如果把丙从学生表删去，再加一名只选 C1 的丁，重算两问。答案分别为甲、乙。"
+  },
+  {
+    "ch": 3,
+    "k": "第 3 章 · 查询",
+    "title": "先确定一行代表什么",
+    "lead": "Student 存学生，Course 存课程，SC 存选课。Sno 连学生，Cno 连课程。Grade 为 NULL 表示选了但缺考。",
+    "html": "<h3>写法顺序与思考顺序</h3><pre>SELECT 目标列 FROM 表 JOIN 表 ON 连接条件\nWHERE 行条件 GROUP BY 分组列 HAVING 组条件\nORDER BY 排序列 DESC, 次排序列 ASC LIMIT 取几行;</pre><p>先想 FROM 和 JOIN 从哪里取数，再想 WHERE 筛哪些行、GROUP BY 按谁分组、HAVING 哪些组达标。最后确定 SELECT 输出列、ORDER BY 排序和 LIMIT 行数。</p><p><b>单表细节</b>  <code>BETWEEN 60 AND 90</code> 含两端。<code>LIKE '_晨%'</code> 匹配第二字为晨。<code>ORDER BY Sdept, Sage DESC</code> 是先按系升序，同系再按年龄降序。</p><h3>一行代表一门课  E1</h3><pre>SELECT Cno, AVG(Grade), COUNT(*)\nFROM SC\nGROUP BY Cno\nHAVING AVG(Grade) &gt; 80;</pre><p>C3 有 88 和 NULL 两条记录，平均为 88，选课人数是 2。写 WHERE Grade &gt; 80 会先去掉不超过 80 的记录，算出来的已不是整门课均分。</p><h3>一行代表一个人  T5</h3><pre>SELECT s.Sno, s.Sname, COUNT(x.Cno)\nFROM Student s LEFT JOIN SC x ON x.Sno=s.Sno\nGROUP BY s.Sno, s.Sname\nORDER BY s.Sno;</pre><p>先从学生表出发，LEFT JOIN 保留未选者。何月的右侧是补出来的空行，COUNT(*) 会误算为 1。方晨有一门缺考，COUNT(Grade) 又会少统计一门。</p><h3>一行代表一次选课  C1</h3><pre>SELECT s.Sno, s.Sname, c.Cno, c.Cname, x.Grade\nFROM Student s\nJOIN SC x ON s.Sno = x.Sno\nJOIN Course c ON x.Cno = c.Cno\nORDER BY s.Sno, c.Cno;</pre><p class=\"tip\">要包含未选课者，两次连接都要改为 LEFT JOIN。若只匹配 C1 且要保留所有人，把 x.Cno='C1' 加在第一段 ON 后面，避免 WHERE 删掉右侧补空的行。</p>",
+    "task": "默写 E3 的三个 COUNT。原数据应得 17 条选课、15 个非空成绩、7 位选课学生。"
+  },
+  {
+    "ch": 3,
+    "k": "第 3 章 · 嵌套",
+    "title": "分清既选、没选和全部选",
+    "lead": "看到“每个学生”先认出外层是谁。相关子查询里，能指向外层当前行的条件最容易漏。",
+    "html": "<h3>既选 C1 又选 C2  B6</h3><pre>SELECT Sno\nFROM SC\nWHERE Cno IN ('C1','C2')\nGROUP BY Sno\nHAVING COUNT(DISTINCT Cno) = 2;</pre><p>先限定两门课，再按学生数不同课号。若只写 COUNT(*)=2 而没有限制课号，选了任意两门也可能被误算。用两份 SC 做自连接也是正确方法。</p><h3>没选 C1  D3</h3><pre>SELECT s.Sname\nFROM Student s\nWHERE NOT EXISTS (\n  SELECT 1 FROM SC x\n  WHERE x.Sno = s.Sno AND x.Cno = 'C1'\n);</pre><p>从全体学生里排除存在 C1 记录的人。<code>EXISTS</code> 只看有无行。漏掉学号关联就变成“全校有没有人选 C1”。不相关子查询可先独立求值，相关子查询按外层逐行理解。</p><h3>高于谁的平均分  D4 与 T9</h3><pre>SELECT x.Sno, x.Cno, x.Grade FROM SC x\nWHERE x.Grade &gt; (\n  SELECT AVG(y.Grade) FROM SC y WHERE y.Sno = x.Sno\n);</pre><p>上面只输出三列，用来练核心条件。本人均分关联 Sno，本课均分关联 Cno。若题目还要姓名和课程名，在外层再连 Student、Course。两列都关联会把平均范围缩成当前记录。</p><h3>选完所有课程  D5</h3><pre>SELECT s.Sname FROM Student s\nWHERE NOT EXISTS (SELECT 1 FROM Course c\n  WHERE NOT EXISTS (SELECT 1 FROM SC x\n    WHERE x.Sno = s.Sno AND x.Cno = c.Cno));</pre><p class=\"tip\">双重否定读作“找不到一门他没选过的课”。NOT IN 的子查询若含空值，非匹配项的结果可能是 UNKNOWN。先过滤空值或改用相关 NOT EXISTS。</p>",
+    "task": "写下 NOT EXISTS 的里外两层，再把题目换成“从未被当作先修课的课”。"
+  },
+  {
+    "ch": 3,
+    "k": "第 3 章 · 定义与更新",
+    "title": "建表、改数据和视图分开写",
+    "lead": "先问改的是结构、记录还是权限。CREATE、ALTER、DROP 管结构，INSERT、UPDATE、DELETE 管行。",
+    "html": "<h3>从一条中文要求写到建表  A2</h3><pre>CREATE TABLE SC_A (\n  Sno CHAR(9) NOT NULL,\n  Cno CHAR(4) NOT NULL,\n  Grade SMALLINT,\n  PRIMARY KEY (Sno, Cno),\n  FOREIGN KEY (Sno) REFERENCES Student(Sno),\n  FOREIGN KEY (Cno) REFERENCES Course(Cno),\n  CHECK (Grade IS NULL OR Grade BETWEEN 0 AND 100)\n);</pre><p>一个学生同一门课只出现一次，写成一个联合主键。引用 Student 的 Sno 与 Course 的 Cno，两个外键分别声明。缺考允许空值。</p><h3>加列、建索引与删索引</h3><pre>ALTER TABLE Student ADD Sbirth DATE;\nCREATE INDEX idx_dept ON Student(Sdept);\nCREATE INDEX idx_cg ON SC(Cno, Grade);\nDROP INDEX idx_dept ON Student;</pre><p>按 Sno 查 SC 已可利用联合主键的最左列。唯一约束表达规则，唯一索引可用于实现规则。聚簇组织一般只有一种。数据字典保存表、视图、约束和权限等元数据。</p><h3>改的是行  T2～T4</h3><pre>INSERT INTO SC(Sno,Cno,Grade) VALUES ('S008','C2',NULL);\nUPDATE SC SET Grade=Grade+5 WHERE Cno='C1' AND Grade&lt;60;\nDELETE FROM SC WHERE Cno='C3' AND Grade IS NULL;</pre><p>先用同条件的 SELECT 估计会影响几行，再改写。DELETE 不会删掉表结构。字符串用英文单引号，NULL 不加引号，判空写 IS NULL。</p><h3>只让 CS 系出现在视图内  T16</h3><pre>CREATE VIEW V_CS AS\nSELECT Sno, Sname, Sdept FROM Student\nWHERE Sdept='CS'\nWITH CHECK OPTION;</pre><p class=\"tip\">简单单表视图通常可更新。聚合、分组和 DISTINCT 视图通常不可直接更新。MySQL 某些内连接视图可只更新其中一张基表，不能同时改多表。DROP VIEW 不删除基表。</p>",
+    "task": "从空白处写 A2 与 T16。条件有范围、非空、唯一、默认时逐项勾掉。"
+  },
+  {
+    "ch": 4,
+    "k": "第 4 章",
+    "title": "授权之前先找对象和动作",
+    "lead": "安全性关心谁能做什么。完整性检查写进去的数据是否合法。一个拥有合法权限的人也可能录错成绩。",
+    "html": "<h3>概念题先找关键词</h3><table><tr><td>问题</td><td>概念</td><td>判断线索</td></tr><tr><td>你是谁</td><td>身份鉴别</td><td>口令、持有物、生物特征等</td></tr><tr><td>谁能访问什么</td><td>自主存取控制 DAC</td><td>按用户、对象和操作授予或回收权限</td></tr><tr><td>密级允许吗</td><td>强制存取控制 MAC</td><td>主体的许可证级别与客体密级比较</td></tr><tr><td>事后能查到吗</td><td>审计</td><td>记录谁在何时对哪些对象做了什么</td></tr><tr><td>只让他看部分数据</td><td>视图与授权</td><td>先建受限视图，再只授权该视图</td></tr></table><p>在不可向上读、不可向下写的保密模型中，读要求主体级别 ≥ 客体密级，写要求主体级别 ≤ 客体密级。同级可读写，高级可读低级但不能往低级写。顺序为先 DAC，再 MAC。</p><h3>按 MySQL 8 练权限语句  G1、G2</h3><pre>GRANT SELECT, UPDATE(Sname) ON stu.Student TO 'u4'@'localhost';\nGRANT INSERT ON stu.SC TO 'u5'@'localhost' WITH GRANT OPTION;\nREVOKE INSERT ON stu.SC FROM 'u5'@'localhost';</pre><p>语句里的 stu 是题设库名，账号假定已经存在。权限跟列名，ON 后写对象，授予用 TO，回收用 FROM。WITH GRANT OPTION 才允许把相应权限转授他人。</p><h3>把一组权限交给角色  G3</h3><pre>CREATE ROLE 'r_read';\nGRANT SELECT ON stu.Course TO 'r_read';\nGRANT 'r_read' TO 'lin'@'localhost';\nSET DEFAULT ROLE 'r_read' TO 'lin'@'localhost';</pre><p>授予角色时不用 ON。角色已授予与角色已激活要分开判断。新连接是否自动启用还取决于默认角色和配置。</p><h3>教材和 MySQL 分开记</h3><p>教材若问 CASCADE，沿授权链收回，另有独立来源的权限可能保留。MySQL 的 REVOKE 不在末尾加 CASCADE，也不自动沿教材的转授链逐层回收。给两张表分别授权时分成两条。</p><p class=\"tip\">授权题只练书写，不需要修改真实账号。题干若指定教材格式，就按题干写。</p>",
+    "task": "写给 u4 的“查整表、只改姓名”权限，再写只收回改姓名权的一条语句。"
+  },
+  {
+    "ch": 5,
+    "k": "第 5 章",
+    "title": "用一条坏记录辨别三类完整性",
+    "lead": "拿 SC(Sno,Cno,Grade) 做例子。先判断违反的是标识、引用还是业务规则，再挑约束。",
+    "html": "<h3>三类完整性怎么分</h3><table><tr><td>典型错误</td><td>类型</td><td>如何约束</td></tr><tr><td>学号或课号为空，或同一个人重复选同一门课</td><td>实体完整性</td><td>一个 PRIMARY KEY(Sno,Cno)，每个分量非空，组合唯一</td></tr><tr><td>选到课程表中没有的课程</td><td>参照完整性</td><td>FOREIGN KEY(Cno) REFERENCES Course(Cno)</td></tr><tr><td>分数填了 120，性别超出题设范围</td><td>用户定义完整性</td><td>CHECK、NOT NULL 等业务约束</td></tr></table><p><b>注意外码可空性</b>  外码不必天然非空。Course.Cpno 是允许为空的先修课号。SC.Sno 也是外码，但它又是主码的组成列，所以不能空。</p><h3>学生被删除后，选课怎么办</h3><table><tr><td>动作</td><td>对仍有关联的子记录做什么</td></tr><tr><td>RESTRICT 或 NO ACTION</td><td>InnoDB 下拒绝这次父行删除</td></tr><tr><td>CASCADE</td><td>删除对应子行。若是 ON UPDATE CASCADE，则跟着修改引用值</td></tr><tr><td>SET NULL</td><td>子表外码置空，列必须允许空，不能和主码非空要求冲突</td></tr></table><p>子表插入或改外码时先找父表。父表删除或改被引用键时先看子表。题目所说的“置默认值”是另一种教材策略，InnoDB 不支持 ON DELETE SET DEFAULT。</p><h3>同一个 UNKNOWN 为什么结果不同</h3><pre>ALTER TABLE SC ADD CONSTRAINT ck_grade\nCHECK (Grade IS NULL OR Grade BETWEEN 0 AND 100);</pre><p>WHERE 只保留 TRUE。CHECK 只拒绝 FALSE，所以仅写 CHECK (Grade BETWEEN 0 AND 100) 也允许 NULL。若规定必须有分数，再加 NOT NULL。MySQL 从 8.0.16 才真正执行 CHECK。</p><h3>触发器只抓这几个辨析</h3><p>MySQL 使用行级触发器 FOR EACH ROW。INSERT 看 NEW，DELETE 看 OLD，UPDATE 可比较二者。BEFORE 可校验或修正新值，AFTER 适合记录变动。跨行统计不能靠普通行级 CHECK 完成。</p>",
+    "task": "同样是外键，为何删父行时 Course.Cpno 可以置空而 SC.Sno 不行？"
+  },
+  {
+    "ch": 6,
+    "k": "第 6 章 · 函数依赖",
+    "title": "先求候选码，再判最高范式",
+    "lead": "下文的 AB 表示属性集合 {A,B}。函数依赖看所有合法状态，不能因为当前数据没有重名就断定姓名决定学号。",
+    "html": "<h3>求闭包的动作</h3><p>写下起始属性 X。若某条依赖左边全在手中，把右边补上。重复扫描到不能增加为止。得到所有属性说明 X 是超码，再逐个删除属性试算，缺任何一个都不行才是候选码。</p><p><b>例 1</b>  R(A,B,C,D,E)，F = {AB→C, C→D, D→E}。A、B 从未出现在右部，任何候选码必须包含它们。AB → ABC → ABCD → ABCDE，所以唯一候选码是 AB。</p><p><b>例 2</b>  R(A,B,C,D)，F = {A→B, B→A, C→D}。必含 C；C 只能得到 CD。加入 A 或 B 都能得到全部，故候选码是 AC、BC，主属性为 A、B、C。非主属性 D 只依赖 C，最高为 1NF。</p><h3>按顺序检验</h3><table><tr><td>级别</td><td>问自己</td><td>失败的典型例子</td></tr><tr><td>1NF</td><td>每一格是否都是原子值</td><td>同一格填多个手机号的列表</td></tr><tr><td>2NF</td><td>每个非主属性是否完全依赖每个候选码</td><td>码为 SC，S 就能决定姓名</td></tr><tr><td>3NF</td><td>每条非平凡 X→A 都满足 X 是超码或 A 是主属性吗</td><td>码为 S，S→系，系→系主任</td></tr><tr><td>BCNF</td><td>每条非平凡依赖的左边是否都是超码</td><td>T→J 中 T 不是超码，J 却是主属性</td></tr><tr><td>4NF</td><td>每个非平凡多值依赖的决定因素是否为超码</td><td>一门课的多位老师和多本书彼此独立</td></tr></table><h3>为什么全是主属性也可能不过 BCNF</h3><p><b>例 3</b>  R(S,T,J)，F = {SJ→T, T→J}。S 必须有，SJ 与 ST 都是候选码，三个属性都是主属性。T→J 的右侧是主属性，可以过 3NF；T 的闭包只有 TJ，得不到 S，不能过 BCNF。</p><p class=\"tip\">自反律、增广律、传递律是 Armstrong 三条基本规则。平凡依赖指右侧属于左侧，如 AB→A。部分依赖是左部还能去掉属性仍决定右侧，别混淆。</p>",
+    "task": "把例 1 中的 AB→C 改成 A→C。AB 仍是候选码吗？是，但现在 C 部分依赖 AB。"
+  },
+  {
+    "ch": 6,
+    "k": "第 6 章 · 模式分解",
+    "title": "把一张选课表分解到 3NF",
+    "lead": "设 R(S,C,N,D,M,G)，依次表示学号、课号、姓名、学院、院长、成绩。以下只考虑给出的依赖及其逻辑推论。",
+    "html": "<h3>第一步  圈出依赖与候选码</h3><pre>S → N,D       D → M       SC → G</pre><p>学生决定姓名和学院，学院决定院长，学生和课程一起决定成绩。S 和 C 都不在任何依赖的右部，必须同时出现。SC 的闭包能拿到全部属性，所以 SC 是唯一候选码。</p><h3>第二步  对照业务拆表</h3><table><tr><td>阶段</td><td>关系模式</td><td>原因</td></tr><tr><td>原表，最高 1NF</td><td>R(S,C,N,D,M,G)</td><td>S 单独决定 N、D，非主属性部分依赖联合码。学院信息会重复</td></tr><tr><td>先到 2NF</td><td>选课(S,C,G) 与 学生信息(S,N,D,M)</td><td>把只和学生有关的属性分出去。但 S→D→M 仍有传递依赖</td></tr><tr><td>再到 3NF</td><td>选课(S,C,G)、学生(S,N,D)、学院(D,M)</td><td>把院长交给学院决定。三个表的主码分别为 SC、S、D</td></tr></table><h3>第三步  分别验两项性质</h3><p><b>无损连接</b>  分解后自然连接能否精确还原原关系？二元分解只需检查公共属性能否函数决定任一侧的全部属性。第一刀公共属性 S 决定学生信息；第二刀公共属性 D 决定学院。两步均无损。</p><p><b>保持依赖</b>  原来的约束能否只靠各子表上的依赖联合推出？SC→G、S→N,D、D→M 分别能在三张表内检查，所以保持依赖。</p><p><b>反例</b>  R(A,B,C)，F = {A→B,B→C}，拆成 AB 和 AC。A 决定 AB，故无损；投影依赖只有 A→B、A→C 等，无法推出 B→C，所以不保持依赖。</p><h3>遇到一组抽象字母时</h3><p>先把右侧拆成单属性，删掉左侧多余属性和冗余依赖，求最小依赖集。把相同决定因素的依赖合成子模式，去掉被其他子模式包含者。若没有任何子表包含原候选码，补一张候选码表。</p><p class=\"tip\">只删“冗余行”不能修复结构。若删除某学院最后一条选课就丢失院长信息，这是删除异常。</p>",
+    "task": "遮住分解结果，重新画三张表，并指出每一步连接时共用哪一列。"
+  },
+  {
+    "ch": 7,
+    "k": "最后一遍",
+    "title": "考前二十分钟自检",
+    "lead": "留出 20 分钟，关掉提示，试着在草稿纸上独立完成以下检查。",
+    "html": "<h3>前 5 分钟  先遮住右栏口答</h3><table><tr><td>易错问法</td><td>答案要点</td></tr><tr><td>改索引，调哪条映像</td><td>模式／内模式，保证物理独立性</td></tr><tr><td>主属性必须在选定的主码里吗</td><td>不必，位于任意候选码即可</td></tr><tr><td>自然连接和投影各去掉什么</td><td>自然连接合并公共属性列，投影按集合语义合并重复行</td></tr><tr><td>有外码就必须非空吗</td><td>看可空性、是否属于主码，非空时必须能匹配</td></tr><tr><td>WHERE、HAVING、ON 分别管什么</td><td>行、组、连接匹配。左连接要保人时特别检查右表条件</td></tr><tr><td>授权与收回各用哪个词</td><td>GRANT … TO，REVOKE … FROM</td></tr><tr><td>3NF 与 BCNF 差在哪</td><td>3NF 允许非超码决定主属性，BCNF 对非平凡依赖没有这项例外</td></tr></table><h3>接着 10 分钟  用空白编辑框默写</h3><p><b>第一条</b>  所有学生的选课门数，未选者为 0。核对第 4 页，必须保留 Student，数右表非空键。</p><p><b>第二条</b>  查高于本人均分的课程。核对第 5 页，内层按学号关联。顺手想想按课比较要改哪里。</p><p><b>第三条</b>  创建 SC 的联合主键和两个外键，再写一条授予某人成绩列修改权的语句。核对第 6、7 页。</p><h3>最后 5 分钟  看完收起资料</h3><p>拿到题先找主外键和结果列。圈出“所有、没有、每个、同时、至少、含边界、去重、从高到低”。有明确题型要求就遵从，别自行多输出一列。字符串用半角单引号，括号成对。</p><p><b>如果不能试运行</b>  用一个没选课的人、一条缺考记录、一个同时选两门课的人手推结果。检查 UPDATE 和 DELETE 的 WHERE，检查 SELECT 的 GROUP BY、HAVING 和 ORDER BY。</p><p class=\"tip\">模拟时长、题量和训练分值均为自测设置，以当学期课程通知为准。</p>",
+    "task": "提前核对考试教室、登录方式和允许使用的设备。"
+  }
+]
