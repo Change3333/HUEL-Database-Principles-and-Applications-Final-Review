@@ -45,13 +45,19 @@ function startSqlList(i) {
   if (i < 0) ids = ids.filter((k) => !ok(k))
   start(ids, 'SQL · ' + sgroupNames[sqlGroup], 'sql', Math.max(i, 0))
 }
-function start(ids, name, menu, at = 0) {
+function start(ids, name, menu, at = 0, groupId = null) {
   if (!ids.length) return toast('这一组没有待做的题了。')
   if (busy || S.exam) return
   deck = {
     ids: [...ids],
     name,
     menu,
+    groupId,
+    fromSchedule:
+      !!groupId &&
+      (route === 'plan' ||
+        (route === 'lesson' && fromSchedule) ||
+        (route === 'task' && !!deck?.fromSchedule)),
     at,
     order: roundOrder(ids, menu),
     now: {},
@@ -73,6 +79,8 @@ function resumePractice() {
   }
 }
 function markAttempt(k, passed, assisted = false, persist = true) {
+  if (route === 'task' && deck?.groupId && groupById.get(deck.groupId)?.ids.includes(k))
+    S.done[answerKey(deck.groupId, k)] = true
   S.attempt[k] = {
     ok: passed,
     n: (S.attempt[k]?.n || 0) + 1,
@@ -114,7 +122,7 @@ function selectAnswer(a) {
     q = qs[k]
   if (deck.now[k]) return
   const old = deck.picks[k] || ''
-  if (deck.menu === 'hub' && q.type !== '多选') {
+  if ((deck.groupId || deck.menu === 'hub') && q.type !== '多选') {
     deck.picks[k] = a
     gradeQ()
     return
@@ -147,7 +155,7 @@ function letterPanel(k) {
     r = deck.now[k]
   return `<div class="wrap">${tag(q.type)}${tag(display(k), 'bdg')}${deck.order?.[k] ? tag('选项随机', 'bdg') : ''}<span class="push">${flagButton(k)}</span></div>
  <p class="stem">${fmt(q.t)}</p>${options(k, pick, !!r)}
- ${r ? `<div id="explanation" class="feedback ${r.ok ? '' : 'bad'}"><strong>${r.ok ? '答对了' : '再想一想'}　参考答案 ${renderKey(q)}</strong><p>${fmt(q.e)}</p><div class="wrap mt">${lnk(q.ch, q.sec, '第 ' + q.ch + ' 章 · ' + q.tag)}${btn('再答一遍', 'retryOne()', 'little') + btn('下一题 ' + icon('arrow'), 'nextTask()', 'pri little')}</div></div>` : `<div class="spread mt"><span class="caption">${q.type === '多选' ? '需要选出全部正确项' : deck.menu === 'hub' ? '点选后立即判分' : '可先改选，提交后显示解析'}</span>${deck.menu === 'hub' && q.type !== '多选' ? '' : btn('提交答案', 'gradeQ()', 'pri', !pick)}</div>`}`
+ ${r ? `<div id="explanation" class="feedback ${r.ok ? '' : 'bad'}"><strong>${r.ok ? '答对了' : '再想一想'}　参考答案 ${renderKey(q)}</strong><p>${fmt(q.e)}</p><div class="wrap mt">${lnk(q.ch, q.sec, '第 ' + q.ch + ' 章 · ' + q.tag)}${btn('再答一遍', 'retryOne()', 'little') + btn((deck.groupId && deck.at === deck.ids.length - 1 ? '本组小结 ' : '下一题 ') + icon('arrow'), 'nextTask()', 'pri little')}</div></div>` : `<div class="spread mt"><span class="caption">${q.type === '多选' ? '需要选出全部正确项' : deck.groupId || deck.menu === 'hub' ? '点选后立即判分' : '可先改选，提交后显示解析'}</span>${(deck.groupId || deck.menu === 'hub') && q.type !== '多选' ? '' : btn('提交答案', 'gradeQ()', 'pri', !pick)}</div>`}`
 }
 function saveDraft(k, v) {
   deck.draft[k] = v
@@ -191,7 +199,7 @@ function table(res) {
 const refCode = (q) => `<pre>${escapeHtml(q.ref)}</pre><p class="sub">${fmt(q.e)}</p>`
 function peek(k, n) {
   deck.peek[k] = n
-  if (n === 2 && !deck.now[k]?.ok) {
+  if (n === 2 && !deck.now[k]?.ok && !deck.groupId) {
     S.flags[k] = true
   }
   saveDeck()
@@ -222,7 +230,7 @@ function sqlPanel(k) {
  <textarea class="editor" id="answerSQL" placeholder="${man ? '在这里写出你的语句或判断依据' : '在这里从头写 SQL，Ctrl + Enter 验证'}" spellcheck="false" autocomplete="off" autocorrect="off" rows="${q.kind === 'build' ? 9 : 6}" oninput="saveDraft('${k}',this.value)">${escapeHtml(draft)}</textarea>
  <div class="wrap">${man ? btn('对照要点', "peek('" + k + "',2)", 'pri') : `<button id="runIt" class="pri" onclick="runItNow()">${icon('play')} 验证答案</button>`}
  ${btn(show === 1 ? '收起提示' : '看提示', "peek('" + k + "'," + (show === 1 ? 0 : 1) + ')')}${!man ? btn(show === 2 ? '收起参考' : '参考解', "peek('" + k + "'," + (show === 2 ? 0 : 2) + ')', 'flat') : ''}
- ${r ? '<span class="push">' + btn('下一题 ' + icon('arrow'), 'nextTask()', 'soft') + '</span>' : ''}</div>
+ ${r ? '<span class="push">' + btn((deck.groupId && deck.at === deck.ids.length - 1 ? '本组小结 ' : '下一题 ') + icon('arrow'), 'nextTask()', 'soft') + '</span>' : ''}</div>
  <div id="sqlFeed">${r ? `<div class="feedback ${r.ok ? '' : 'bad'}"><strong>${r.ok ? '通过' : '未通过'}</strong>　${escapeHtml(r.msg)}</div>${table(r.preview)}` : ''}</div>
  <div id="sqlHelp">${
    show === 1
@@ -230,13 +238,13 @@ function sqlPanel(k) {
      : show === 2
        ? `<div class="sep"><div class="spread"><h3>一种参考写法</h3>${lnk(q.ch, q.sec)}</div>${refCode(q)}
  ${man ? '<div class="wrap mt">' + btn('要点都写对了', 'manualJudge(true)', 'pri little') + btn('有遗漏，重练', 'manualJudge(false)', 'little') + '</div>' : ''}
- <p class="caption mt">提前看参考的题会留在错题本，能独立重写后可取消标记。</p></div>`
+ <p class="caption mt">${deck.groupId ? '看示例不计作答。写完后再验证或对照要点自评。' : '提前看参考的题会留在错题本，能独立重写后可取消标记。'}</p></div>`
        : ''
  }</div>`
 }
 let worker = null,
   workerURL = null
-function execute(k, input) {
+function execute(k, input, previewOnly = false) {
   return new Promise((resolve) => {
     let timeout
     const finish = (r, stop = false) => {
@@ -262,7 +270,12 @@ function execute(k, input) {
         () => finish({ failed: true, msg: '运行时间过长，检查是否缺少连接条件。' }, true),
         6000,
       )
-      worker.postMessage({ q: sql[k], d: schemas[sql[k].seed], input })
+      worker.postMessage({
+        q: sql[k],
+        d: previewOnly ? schemas[0] : schemas[sql[k].seed],
+        input,
+        previewOnly,
+      })
     } catch (e) {
       finish({ failed: true, msg: '无法启动离线执行器，可使用本地 MySQL 核验。' }, true)
     }
@@ -319,6 +332,7 @@ function nextTask() {
   else finishPractice()
 }
 function finishPractice() {
+  if (deck?.groupId) return finishLinked()
   let ids = deck.ids,
     wrong = ids.filter((k) => !deck.now[k]?.ok)
   const n = ids.filter((k) => deck.now[k]).length
@@ -352,6 +366,7 @@ function saveNote(k, v) {
 }
 function practice(keep = false) {
   if (!deck) return go('plan')
+  if (deck.groupId) return linkedPlay(keep)
   const { ids, name, menu, at, now } = deck,
     k = ids[at],
     q = info(k),
@@ -433,9 +448,9 @@ function errorHome(keep = false) {
  <div class="detail mt">${lnk(info(k).ch, info(k).sec, '回看考点', '')}${S.flags[k] ? btn('取消标记', "markFlag('" + k + "')") : ''}</div></div>${btn('重练', 'runErr(' + i + ')', 'little')}</div>`,
    )
    .join('')}</section>`
-     : empty('这一组暂时没有错题', '可以先做一轮诊断，或者在练习中主动标记不确定的题。')
+     : empty('这一组暂时没有错题', '跟着第一章开始学习，练习中可以主动标记拿不准的题目。')
  }
- <div class="wrap mt">${btn('回七天安排', "go('plan')") + continueBtn()}</div>`,
+ <div class="wrap mt">${btn('回分章学习', "go('hub')") + continueBtn()}</div>`,
     keep,
   )
 }

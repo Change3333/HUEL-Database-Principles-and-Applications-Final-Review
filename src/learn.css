@@ -1,0 +1,702 @@
+/* Course directory */
+.courseTop {
+  margin-bottom: 18px;
+}
+.courseTop h2 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+.courseTop p,
+.courseFooter {
+  color: var(--muted);
+  font-size: 14px;
+}
+.courseFooter {
+  margin: 20px 4px 0;
+  line-height: 1.85;
+}
+.courseHero {
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 34%);
+  gap: clamp(26px, 4vw, 64px);
+  padding: 30px clamp(28px, 3.2vw, 42px);
+}
+.courseHero p {
+  max-width: 35em;
+}
+.courseHero h1 {
+  margin: 9px 0;
+}
+.studentFigure {
+  font-size: 13px;
+  color: #e9fff2;
+  min-width: 0;
+}
+.figureTitle,
+.rowKey,
+.rowKey span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.figureTitle {
+  font:
+    600 14px Consolas,
+    'Microsoft YaHei',
+    monospace;
+  letter-spacing: 1px;
+  margin: 0 0 10px;
+}
+.figureTitle span {
+  font:
+    400 12px 'Microsoft YaHei',
+    sans-serif;
+  color: #b3e2d2;
+}
+.studentFigure table {
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: #fffdf8;
+  border-radius: 9px;
+  font-size: 14px;
+}
+.studentFigure thead th,
+.studentFigure tbody td {
+  padding: 4px 11px;
+  text-align: left;
+  border: 0;
+  color: #103e38;
+  background: #fffefa;
+  line-height: 1.65;
+}
+.studentFigure thead th {
+  background: #d9ebe1;
+  font-size: 13px;
+  font-weight: 600;
+}
+.studentFigure tbody td:first-child {
+  font-family: Consolas, monospace;
+}
+.studentFigure tbody tr:first-child td {
+  background: #ffeecc;
+}
+.studentFigure tbody td:last-child {
+  background: #c2ebdc;
+}
+.studentFigure tbody tr:first-child td:last-child {
+  background: #f4d98c;
+}
+.rowKey {
+  margin-top: 11px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.rowKey span {
+  font-size: 12px;
+}
+.rowKey span:before {
+  content: '';
+  height: 7px;
+  width: 15px;
+  background: #ffdb8e;
+  border-radius: 3px;
+}
+.rowKey span:last-child:before {
+  height: 13px;
+  width: 7px;
+  background: #a8eed7;
+}
+.courseMeter {
+  color: #d1f1e5;
+  border-left: 1px solid #88baac66;
+  padding: 10px 0 10px 28px;
+}
+.courseMeter p {
+  margin: 2px 0;
+  font-size: 18px;
+}
+.courseMeter p b {
+  font:
+    600 38px/1.4 Consolas,
+    monospace;
+  color: white;
+}
+.courseMeter small {
+  color: #cbebdf;
+}
+.courseMeter .bar {
+  background: #438576;
+  margin: 9px 0;
+}
+.courseMeter .bar > div {
+  background: #ffdf9f;
+}
+.learnHub .hubline {
+  margin: 24px 0 12px;
+}
+.chapterStrip,
+.scheduleTabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 17px;
+}
+.chapterStrip button,
+.scheduleTabs button {
+  min-width: 0;
+  background: #fff;
+  border-radius: 12px;
+  color: #28463f;
+  padding: 13px 14px;
+  text-align: left;
+}
+.chapterStrip button[aria-pressed='true'],
+.scheduleTabs button[aria-pressed='true'] {
+  background: #e2f3e9;
+  border-color: #43856e;
+  color: #085749;
+  box-shadow: inset 0 0 0 1px #43856e;
+}
+.chapterStrip span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.chapterStrip button b {
+  display: block;
+  font-size: 15.5px;
+  margin-top: 3px;
+}
+.chapterStrip small {
+  font:
+    12px/1.7 Consolas,
+    monospace;
+}
+.card.courseList {
+  padding: 0;
+  overflow: hidden;
+}
+.sectionTop {
+  padding: 21px 24px 17px;
+}
+.courseLinks,
+.planChapter,
+.lessonSources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+.courseLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.courseLinks a:hover {
+  text-decoration: underline;
+}
+.courseLinks .ico {
+  width: 15px;
+  height: 15px;
+}
+.groupRow {
+  display: flex;
+  align-items: center;
+  padding-right: 14px;
+  gap: 6px;
+  border-top: 1px solid #e6ece6;
+}
+.groupRow .lessonRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  padding: 14px 12px 14px 24px;
+  text-align: left;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  min-width: 0;
+  gap: 16px;
+}
+.groupRow .lessonRow:hover {
+  background: #f2f9f4;
+}
+.groupRow:focus-within {
+  outline: 2px solid #d88a23;
+  outline-offset: -3px;
+}
+.lessonRow:focus-visible {
+  outline: none;
+}
+.rowNumber {
+  display: grid;
+  place-items: center;
+  height: 38px;
+  width: 38px;
+  color: #165f50;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #edf5f0;
+  font:
+    600 16px Consolas,
+    monospace;
+}
+.rowMain {
+  flex: 1;
+  min-width: 0;
+}
+.rowMain b,
+.rowMain small {
+  display: block;
+  line-height: 1.65;
+}
+.rowMain b {
+  font-size: 16px;
+}
+.rowMain small {
+  font-size: 13px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.lessonRow > .ico {
+  color: #5b8076;
+}
+.rowDone .rowNumber {
+  color: white;
+  background: var(--green);
+}
+.reviewRow {
+  background: #fffcf4;
+}
+.reviewRow:not(.rowDone) .rowNumber {
+  color: #8b5812;
+  background: #fbeac4;
+}
+.sectionEnd {
+  border-top: 1px solid var(--edge);
+  padding: 16px 22px;
+}
+.scheduleTabs {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.scheduleTabs button {
+  text-align: center;
+  padding: 12px 4px;
+}
+.scheduleTabs small {
+  display: block;
+  margin: 2px 0 0;
+}
+.schedulePage .sectionTop p {
+  max-width: 56em;
+}
+.schedulePage .sectionTop button,
+.summaryBox button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.planChapter {
+  padding: 15px 24px;
+  background: #f2f7f2;
+  justify-content: space-between;
+  border-top: 1px solid var(--edge);
+}
+.lessonShell,
+.learnPractice {
+  max-width: 1160px;
+  margin: auto;
+}
+.lessonLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 27%);
+  gap: 22px;
+  align-items: start;
+}
+.lessonTop {
+  margin-bottom: 14px;
+}
+.lessonText {
+  padding: clamp(24px, 2.5vw, 36px);
+  overflow-wrap: anywhere;
+}
+.lessonText h1 {
+  font-size: clamp(25px, 2.2vw, 32px);
+}
+.lessonSources {
+  color: #547069;
+  font-size: 14px;
+  gap: 4px 18px;
+  border-bottom: 1px solid var(--edge);
+  padding: 11px 0 18px;
+}
+.lessonHook {
+  font-size: 20px;
+  color: #17564a;
+  line-height: 1.65;
+  margin: 22px 0 9px;
+}
+.lessonText > p:not(.caption),
+.caseText p,
+.lessonAction p,
+.rwalk p {
+  font-size: 16px;
+  line-height: 1.96;
+  letter-spacing: 0.01em;
+}
+.caseText {
+  margin: 20px 0 4px;
+  background: #f3f7f2;
+  padding: 16px 21px;
+  border-left: 3px solid #4e8f7e;
+  border-radius: 0 11px 11px 0;
+}
+.caseText b {
+  font-size: 14px;
+  color: var(--green);
+  display: block;
+  margin-bottom: 5px;
+}
+.rwalk,
+.queryLab,
+.sqlReading {
+  border-top: 1px solid var(--edge);
+  margin-top: 24px;
+  padding-top: 22px;
+}
+.rwalk h4 {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.rwalk > p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 4px 0;
+}
+.rwalkSelection,
+.queryChoices {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.rwalkSelection button[aria-pressed='true'],
+.queryChoices button[aria-pressed='true'] {
+  color: white;
+  background: #086858;
+  border-color: #086858;
+}
+.rwalk pre,
+.sqlReading pre {
+  border-radius: 11px;
+  padding: 15px 18px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #f0f8f2;
+  background: #103a38;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.rwalk .scroll,
+.queryLab .scroll {
+  border: 1px solid #dbe7df;
+}
+#demoOutput .scroll {
+  max-height: min(450px, 64vh);
+}
+.rwalk table {
+  font-size: 15px;
+}
+.rwalkBody p {
+  margin-top: 8px;
+}
+.rwalk td,
+.rwalk th,
+.queryLab td,
+.queryLab th {
+  padding: 8px 12px;
+}
+.rwalk td {
+  white-space: normal;
+  min-width: 64px;
+}
+.queryLab textarea {
+  min-height: 96px;
+  margin-bottom: 12px;
+}
+#demoOutput:not(:empty) {
+  margin: 18px 0;
+}
+.lessonAction {
+  padding: 20px;
+  background: #fffaef;
+  border: 1px solid #f4dfb0;
+  border-radius: 13px;
+  margin: 24px 0;
+}
+.lessonAction .up {
+  font-size: 14px;
+  color: #895515;
+  letter-spacing: 0.05em;
+  margin-bottom: 7px;
+}
+.lessonNav {
+  border-top: 1px solid var(--edge);
+  padding-top: 20px;
+}
+.lessonAside .wrap {
+  gap: 7px;
+}
+.lessonAside .pri {
+  width: 100%;
+}
+.summaryBox {
+  max-width: 760px;
+  margin: 30px auto;
+}
+.summaryBox .card {
+  padding: 30px;
+}
+.summaryBox .bar {
+  margin-top: 12px;
+}
+@media (min-width: 961px) and (max-width: 1150px), (min-width: 740px) and (max-width: 830px) {
+  .chapterStrip button {
+    padding: 12px 9px;
+  }
+  .chapterStrip button b {
+    font-size: 14px;
+  }
+  .chapterStrip {
+    gap: 6px;
+  }
+}
+@media (max-width: 960px) {
+  .lessonLayout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .lessonAside.sticky {
+    position: static;
+  }
+  .lessonAside .card:first-child {
+    display: none;
+  }
+  .groupRow .lessonRow {
+    padding-left: 19px;
+  }
+  .lessonTop {
+    gap: 6px;
+  }
+  .courseLinks a {
+    min-height: 36px;
+  }
+}
+@media (max-width: 739px) {
+  .courseHero {
+    display: block;
+  }
+  .chapterStrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .chapterStrip button {
+    padding: 9px 12px;
+  }
+  .chapterStrip button b {
+    font-size: 15px;
+  }
+  .scheduleTabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .scheduleTabs button {
+    padding: 8px 3px;
+    font-size: 14px;
+  }
+  .studentFigure,
+  .courseMeter {
+    display: none;
+  }
+  .sectionTop,
+  .planChapter,
+  .sectionEnd {
+    padding: 16px 18px;
+  }
+  .sectionTop,
+  .planChapter {
+    gap: 4px 12px;
+  }
+  .groupRow .lessonRow {
+    padding: 13px 5px 13px 16px;
+    gap: 11px;
+  }
+  .lessonText {
+    padding: 19px 17px;
+  }
+  .lessonText h1 {
+    font-size: 23px;
+  }
+  .lessonHook {
+    font-size: 18px;
+    margin-top: 16px;
+  }
+  .lessonSources {
+    padding: 8px 0 12px;
+  }
+  .lessonSources .courseLinks {
+    gap: 13px;
+  }
+  .courseTop {
+    margin: 4px 0 13px;
+  }
+  .courseTop h2 {
+    font-size: 22px;
+  }
+  .courseHero {
+    padding: 21px;
+  }
+  .courseHero .wrap {
+    gap: 10px;
+  }
+  .courseHero p {
+    margin-bottom: 15px;
+  }
+  .courseHero button {
+    padding: 9px 13px;
+  }
+  .courseHero h1 {
+    font-size: 24px;
+    margin: 6px 0;
+  }
+  .learnHub .hubline {
+    margin: 17px 0 9px;
+  }
+  .caseText,
+  .lessonAction {
+    padding: 14px;
+  }
+  .rowNumber {
+    width: 31px;
+    height: 34px;
+    font-size: 14px;
+    border-radius: 8px;
+  }
+  .lessonRow .rowMain b {
+    font-size: 15px;
+  }
+  .lessonRow .rowMain small {
+    font-size: 12px;
+  }
+  .lessonTop .little {
+    padding: 4px 5px;
+  }
+  .lessonTop .up {
+    letter-spacing: 0.04em;
+  }
+  .lessonTop .bdg {
+    font-size: 12px;
+  }
+  .learnPractice h2 {
+    font-size: 18px;
+  }
+  .summaryBox {
+    margin-top: 2px;
+  }
+  .summaryBox .card {
+    padding: 20px 16px;
+  }
+  .summaryBox h1 {
+    font-size: 22px;
+  }
+}
+@media (max-width: 500px) {
+  .chapterStrip button {
+    padding: 8px 9px;
+  }
+  .chapterStrip button b {
+    font-size: 14px;
+  }
+  .chapterStrip {
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .lessonLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lessonText > p:not(.caption),
+  .caseText p,
+  .lessonAction p,
+  .rwalk p {
+    line-height: 1.85;
+  }
+  .groupRow:has(> .little) .lessonRow > .ico {
+    display: none;
+  }
+  .groupRow .little {
+    flex-shrink: 0;
+    padding: 6px 8px;
+  }
+  .schedulePage .head {
+    align-items: flex-start;
+  }
+  .schedulePage .head > button {
+    display: none;
+  }
+  .lessonAction .wrap {
+    gap: 7px;
+  }
+}
+@media (max-width: 380px) {
+  .courseHero {
+    padding: 17px 15px;
+  }
+  .courseHero .wrap {
+    gap: 6px;
+  }
+  .courseHero button {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+  .chapterStrip button {
+    padding: 7px 6px;
+  }
+  .chapterStrip button b {
+    font-size: 13px;
+  }
+  .chapterStrip small {
+    font-size: 11px;
+  }
+  .rowMain small {
+    letter-spacing: -0.3px;
+  }
+  .learnHub .hubline .caption {
+    font-size: 12px;
+  }
+  .studentFigure {
+    display: none;
+  }
+  .lessonText,
+  .learnPractice .card {
+    padding: 16px 12px;
+  }
+}
+@media print {
+  .lessonAside,
+  .lessonNav,
+  .lessonTop,
+  .lessonAction .wrap,
+  .queryLab .wrap {
+    display: none;
+  }
+  .lessonLayout {
+    display: block;
+  }
+}

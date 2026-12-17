@@ -16,12 +16,12 @@ test('Six chapters, all schedule references and three papers are complete', asyn
     for (const type of ['单选', '判断']) {
       assert.equal(
         ids.filter((k) => qs[k].ch === i && qs[k].type === type).length,
-        type === '单选' ? 10 : 6,
+        type === '单选' ? 15 : 9,
       )
     }
   assert.equal(new Set(Object.values(qs).map((q) => q.t)).size, Object.keys(qs).length)
   assert.equal(mainids.length, 46)
-  assert.equal(new Set([...mainids, ...exams.A.ids, ...exams.B.ids, ...ids]).size, 212)
+  assert.equal(new Set([...mainids, ...exams.A.ids, ...exams.B.ids, ...ids]).size, 260)
   for (const [code, t] of Object.entries(exams)) {
     assert.equal(new Set(t.ids).size, t.ids.length)
     assert.equal(t.ids.filter((k) => qs[k]).length, code === 'D' ? 14 : 30)

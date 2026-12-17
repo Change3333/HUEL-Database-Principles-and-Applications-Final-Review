@@ -5,10 +5,10 @@ function syncButton() {
 }
 function phoneDock(active) {
   const arr = [
-    ['hub', '首页'],
+    ['hub', '学习'],
     ['quiz', '刷题'],
     ['sql', 'SQL'],
-    ['errors', '错题'],
+    ['plan', '安排'],
     ['more', '更多'],
   ]
   return (
@@ -38,56 +38,9 @@ function resumeAcross() {
   if (n) S.practice.at = n.at
   resumePractice()
 }
-function cloudHead() {
-  const n = nextInfo(S.practice)
-
-  const headline = n ? escapeHtml(n.name) : '先刷 10 道客观题'
-  const desc = n
-    ? '第 ' + (n.at + 1) + ' / ' + S.practice.ids.length + ' 题　·　' + escapeHtml(display(n.k))
-    : '优先练错题和未做题。点选后立即判分，猜对的题也可以标记。'
-  return `<div class="dhero"><div class="dwords"><div class="dk">河南财经政法大学　/　第 1～6 章 · 自编</div>
- <h1>${headline}</h1><p>${desc}</p>
- <div class="wrap">${n ? btn('接着上次做', 'resumeAcross()', 'gold') + btn('新练 10 题', 'miniRound(10)', 'ghost') : btn('开始练习', 'miniRound(10)', 'gold') + btn('按章节刷题', "go('quiz')", 'ghost')}</div></div>
- <div class="dchart"><div class="dring" style="--sweep:${Math.round((360 * count(chapterIds, mastered)) / chapterIds.length)}deg"><div><b>${count(chapterIds, mastered)}<small> / ${chapterIds.length}</small></b><span>章节客观题</span></div></div></div></div>`
-}
-function hubHome(keep = false) {
-  const r = errors(),
-    today = days[S.day],
-    ix = today.blocks.findIndex((x, j) => !S.done[S.day + '-' + j])
-  const z = [
-    [chapterIds.filter((k) => qs[k].type === '单选'), '单选题', '单选'],
-    [chapterIds.filter((k) => qs[k].type === '判断'), '判断题', '判断'],
-    [mainids, 'SQL 专项', 'sql'],
-  ]
-  const shortcuts = [
-    ['quiz', '分章练习', '按考点选题，逐章查漏补缺。', "go('quiz')"],
-    [
-      'sql',
-      '重点 SQL',
-      '闭卷写 8 条查询，核对结果。',
-      "start(['B4','B6','C2','D3','D4','E1','T5','T9'],'核心八题','sql')",
-    ],
-    ['errors', '错题本', '答错和标记的题共 ' + r.length + ' 道。', "go('errors')"],
-    ['exams', '闭卷模拟', '30 分钟诊断，另有两份模拟卷。', "go('exams')"],
-  ]
-  return frame(
-    `<div class="hub">
- <div class="spread cloudHead"><h2>我的复习</h2>${btn(withCloud ? '同步与换机' : '进度备份', 'openCloud()', 'flat little')}</div>
- ${cloudHead()}
- <div class="spread hubline"><h3>复习进度</h3><span class="caption">答对且未标记</span></div>
- <div class="pmeters">${z.map(([ids, t, m], i) => `<button onclick="${i === 2 ? "go('sql')" : "mixedRound('" + m + "')"}"><span>${t}</span><div><b>${count(ids, mastered)}</b> / ${ids.length}</div>${bar(count(ids, mastered), ids.length)}</button>`).join('')}</div>
- <div class="spread hubline"><h3>专项练习</h3>${btn('考点速查', "go('guide')", 'flat little')}</div>
- <div class="hubgrid">${shortcuts.map(([k, t, d, a]) => btn(icon(k) + '<span><strong>' + t + '</strong><small>' + d + '</small></span>', a)).join('')}</div>
- <section class="card nextLesson"><div class="spread"><div><div class="up">七天安排　/　第 ${S.day + 1} 天</div><h3>${today.title}</h3></div>${btn('查看计划', "go('plan')", 'little')}</div>
- <p class="sub">${ix < 0 ? '本日任务已完成，可以重做错题，或进入下一天。' : '下一项　' + today.blocks[ix].t + '　·　' + today.blocks[ix].mins + ' 分钟'}</p></section>
- ${!StudyMerge.hasProgress(S) ? `<div class="note hubmerge">已在这套题上做过练习？${btn('导入进度', 'openCloud()', 'flat little')}</div>` : ''}
- </div>`,
-    keep,
-  )
-}
 function moreHome() {
   const v = [
-    ['plan', '七天安排'],
+    ['errors', '错题本'],
     ['nf', '闭包与范式'],
     ['exams', '闭卷模拟'],
     ['guide', '考点速查'],
@@ -157,7 +110,7 @@ function openCloud() {
   p.innerHTML = `<div class="spread"><h2>同步与换机</h2>${btn('关闭', "$('pop').close()", 'little')}</div>
  <div class="note mt"><div class="spread"><strong class="green">${cloudSvg}　<span data-cloud>${cloud.status().text}</span></strong><button id="syncManual" class="little" onclick="requestSync()">立即同步</button></div>
  <p class="sub" id="cloudLine">${cloudLine()}</p><p class="sub" id="cacheLine"></p></div>
- <p class="sub mt">做题、标记、笔记、草稿、每日任务和交卷结果都能同步。途中断网会先存本机。换设备前，确认状态为“已同步”。计时模拟请在开考设备交卷。</p>
+ <p class="sub mt">课节、练题、巩固、标记、笔记、草稿和交卷结果都能同步。途中断网会先存本机。换设备前，确认状态为“已同步”。计时模拟请在开考设备交卷。</p>
  <div class="sep"><h3>合并旧进度</h3><p class="sub">在之前使用的公开版中导出进度 JSON，再在这里选择。合并会保留当前已有笔记与草稿。</p>
  <div class="wrap mt">${btn('选择进度文件', "$('syncIn').click()", 'pri little')}${btn('下载进度备份', 'exportState()', 'little')}<input id="syncIn" type="file" accept=".json,application/json" hidden onchange="loadState(this.files[0]);this.value=''"></div></div>
  <details class="sep"><summary>iPhone 添加到主屏幕</summary><p class="sub">用 Safari 打开，轻点分享，选择“添加到主屏幕”。若主屏幕图标首次打开需要配对，可在 Safari 下面复制配对码，回到图标打开的页面粘贴。也可以直接拍电脑上的配对二维码。</p></details>

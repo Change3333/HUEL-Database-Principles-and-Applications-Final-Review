@@ -14,7 +14,7 @@ const html = `<!doctype html>
 <meta name="theme-color" content="#07594d">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src ${pages ? "'self' " : ''}data:; script-src 'unsafe-inline' 'wasm-unsafe-eval'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="河南财经政法大学《数据库原理与应用》第 1～6 章期末复习。学生自编，含分章练习、SQL 实练、错题本与闭卷模拟，进度保存在当前浏览器。">
+<meta name="description" content="河南财经政法大学《数据库原理与应用》第 1～6 章期末复习资料。零基础从第一张学生表开始，60 节跟课讲解、随堂练习、SQL 实练与三轮巩固。学生自编，进度保存在当前浏览器。">
 ${pages ? '<link rel="apple-touch-icon" href="./apple-touch-icon.png">' : ''}
 <link rel="icon" type="image/png" href="data:image/png;base64,${icon}">
 <title>河南财经政法大学《数据库原理与应用》期末复习资料</title>

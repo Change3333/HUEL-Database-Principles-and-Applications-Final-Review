@@ -317,10 +317,26 @@ async function grade(q, d, input) {
     }
   }
 }
+// Worked examples use an isolated, read-only copy. They never grade or store an attempt.
+async function previewQuery(d, input) {
+  let db
+  try {
+    const s = clean(input)
+    spec({ kind: 'query' }, s)
+    const SQL = await ready
+    db = new SQL.Database()
+    db.run(d.ddl + '\n' + d.data + '\nPRAGMA query_only=ON;')
+    return { ok: true, preview: rows(db, s) }
+  } catch (e) {
+    return { ok: false, msg: [explainErr(e.message), e.message.slice(0, 180)].filter(Boolean).join(' ') }
+  } finally {
+    db?.close()
+  }
+}
 self.onmessage = async (e) => {
   try {
-    const { q, d, input } = e.data
-    self.postMessage(await grade(q, d, input))
+    const { q, d, input, previewOnly } = e.data
+    self.postMessage(previewOnly ? await previewQuery(d, input) : await grade(q, d, input))
   } catch {
     self.postMessage({ failed: true, msg: '离线执行器启动失败，可对照参考解或用本地 MySQL 练习。' })
   }

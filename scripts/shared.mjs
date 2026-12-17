@@ -14,7 +14,18 @@ export const write = (name, data, opts) => {
 }
 const data = (name) => JSON.parse(read('data/' + name + '.json'))
 const scriptBody = (s) => s.replace(/</g, '\\u003c')
-const files = ['core', 'plan', 'theory', 'chapters', 'practice', 'exam', 'dashboard', 'start']
+const files = [
+  'core',
+  'plan',
+  'theory',
+  'chapters',
+  'practice',
+  'exam',
+  'dashboard',
+  'walkthroughs',
+  'learn',
+  'start',
+]
 export function licenses(deps) {
   return [
     'HUEL Database Review',
@@ -33,6 +44,7 @@ export function loadBank() {
     sql = data('sql')
   const chap = ['', ...data('chapters-index')],
     days = data('plan'),
+    lessons = data('lessons'),
     exams = data('exams')
   const pages = data('handbook'),
     schemas = data('databases'),
@@ -46,27 +58,38 @@ export function loadBank() {
   }
   for (const [id, q] of Object.entries(sql))
     assert(/^[A-Z]\d+$/.test(id) && id === q.id && schemas[q.seed] && q.ref && q.hint && q.t && q.e, id)
-  for (const day of days) {
-    assert.equal(
-      day.blocks.reduce((n, t) => n + t.mins, 0),
-      300,
-    )
-    for (const b of day.blocks) {
-      if (b.act === 's' || b.act === 'q')
-        assert(
-          b.arg.every((k) => (b.act === 's' ? sql[k] : qs[k])),
-          b.t,
-        )
-      if (b.act === 'exam' || b.act === 'report') assert(exams[b.arg])
-      if (b.act === 'page') assert(pages[b.arg])
+  const groups = [...lessons, ...days.flatMap((d) => d.reviews)]
+  assert.equal(new Set(groups.map((b) => b.id)).size, groups.length)
+  const pool = new Set([...Object.keys(data('chapters')), ...mainids])
+  const used = new Set()
+  for (const b of groups) {
+    assert(Number.isInteger(b.id) && b.title && b.mins > 0, b.title)
+    assert(b.ids.length && new Set(b.ids).size === b.ids.length, b.title)
+    for (const k of b.ids) {
+      assert(pool.has(k), b.title + ' / ' + k)
+      used.add(k)
     }
+  }
+  assert.deepEqual(used, pool, 'Every chapter and SQL exercise needs a place in the course')
+  assert.deepEqual(
+    days.slice(0, 4).flatMap((d) => d.chapters),
+    [1, 2, 3, 4, 5, 6],
+  )
+  assert(days.slice(4).every((d) => !d.chapters.length))
+  for (const b of lessons) {
+    assert(chap[b.ch] && b.ch === Math.trunc(b.id / 100), b.title)
+    assert(b.ppt && b.body && b.hook && b.example && b.action, b.title)
+  }
+  for (const day of days) {
+    assert(day.lead && day.title && day.reviews.every((r) => r.slot && r.focus && r.id >= 800))
+    if (day.paper) assert(exams[day.paper])
   }
   for (const x of Object.values(exams))
     assert(
       x.ids.every((k) => qs[k] || (sql[k] && sql[k].kind !== 'manual')),
       x.title,
     )
-  return { qs, sql, chap, days, exams, pages, schemas, mainids, nfitems }
+  return { qs, sql, chap, days, lessons, exams, pages, schemas, mainids, nfitems }
 }
 export function makePack(remote = false) {
   const db = loadBank()
@@ -75,7 +98,7 @@ export function makePack(remote = false) {
   const workerSrc =
     read('node_modules/sql.js/dist/sql-wasm.js') + '\n;\n' + read('src/judge.js').replace('__WASM__', wasm)
   const reviewScript = files.map((k) => read('src/' + k + '.js')).join('\n;\n')
-  const reviewStyle = read('src/base.css') + '\n' + read('src/mobile.css')
+  const reviewStyle = ['base', 'mobile', 'learn'].map((f) => read('src/' + f + '.css')).join('\n')
   for (const code of [workerSrc, reviewScript]) {
     new vm.Script(code)
     assert(!/<\/script/i.test(code), 'Unsafe inline HTML delimiter')

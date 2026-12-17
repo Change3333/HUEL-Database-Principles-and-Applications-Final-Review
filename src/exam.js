@@ -5,7 +5,7 @@ function examHome() {
         .map((code, i) => {
           const t = exams[code],
             last = lastRecord(code)
-          return `<div class="card deck paper"><div class="spread"><span class="unit">${['第 1 天', '第 6 天', '第 7 天'][i]}</span>${tag(t.min + ' 分钟')}</div><h2>${t.title}</h2><p class="sub">${t.desc}</p>
+          return `<div class="card deck paper"><div class="spread"><span class="unit">${['选做', '选课场景', '借阅场景'][i]}</span>${tag(t.min + ' 分钟')}</div><h2>${t.title}</h2><p class="sub">${t.desc}</p>
  <div class="caption">${code === 'D' ? '14 道客观题 + 3 道 SQL' : '20 道单选 + 10 道判断 + 5 道 SQL'}</div>
  <div style="flex:1">${last ? '<p class="green">上次　' + resultLabel(last) + '</p>' : ''}</div>
  <div class="wrap">${btn(last ? '再练一次' : '准备开始', "askExam('" + code + "')", 'pri') + (last ? btn('看报告', "openReport('" + code + "')") : '')}</div></div>`
@@ -181,9 +181,6 @@ async function submitExam(auto = false) {
     }
     S.records.push(r)
     S.records = S.records.slice(-30)
-    if (e.code === 'D') S.done['0-0'] = true
-    if (e.code === 'A') S.done['5-0'] = true
-    if (e.code === 'B') S.done['6-0'] = true
     S.exam = null
     storeNow()
     reportIndex = S.records.length - 1
@@ -274,6 +271,11 @@ function reportView() {
 }
 window.addEventListener('keydown', (e) => {
   if ($('pop').open || e.isComposing || busy) return
+  if (e.target.id === 'demoSQL' && (e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+    e.preventDefault()
+    runExample()
+    return
+  }
   if (e.target.id === 'answerSQL' && (e.metaKey || e.ctrlKey) && e.key === 'Enter') {
     e.preventDefault()
     runItNow()

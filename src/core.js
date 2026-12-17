@@ -1,7 +1,7 @@
 'use strict'
 const root = document.getElementById('root'),
   $ = (id) => document.getElementById(id)
-const { qs, sql, chap, days, exams, pages, schemas, mainids, nfitems, license } = JSON.parse(
+const { qs, sql, chap, days, lessons, exams, pages, schemas, mainids, nfitems, license } = JSON.parse(
   $('appdata').textContent,
 )
 const chapterIds = Object.keys(qs).filter((k) => k.startsWith('L'))
@@ -33,7 +33,6 @@ const fmt = (v) =>
   escapeHtml(v)
     .replace(/_\{([^}]*)\}/g, '<sub>$1</sub>')
     .replace(/\n/g, '<br>')
-const dims = ['入门诊断', '连接分组', '嵌套更新', '权限约束', '范式分解', '选课模拟', '借阅模拟']
 const icons = {
   hub: 'M3 10l9-7 9 7v10h-7v-6h-4v6H3z',
   more: 'M4 6h16M4 12h16M4 18h16',
@@ -86,8 +85,8 @@ const display = (k) =>
 const lnk = (ch, sec, desc = '回看考点', cls = 'pill') =>
   btn(escapeHtml(desc) + ' ' + icon('arrow'), 'gotoCh(' + Number(ch) + ')', cls)
 const navs = [
-  ['hub', '我的复习'],
-  ['plan', '七天安排'],
+  ['hub', '分章学习'],
+  ['plan', '四天安排'],
   ['quiz', '分章练习'],
   ['sql', 'SQL 实练'],
   ['nf', '闭包与范式'],
@@ -128,7 +127,13 @@ function empty(t, d = '') {
   return `<div class="card"><h3>${t}</h3><p class="sub mt">${d}</p></div>`
 }
 const setNavKey = () =>
-  route === 'report' || route === 'exam' ? 'exams' : route === 'task' ? deck?.menu || 'quiz' : route
+  route === 'report' || route === 'exam'
+    ? 'exams'
+    : route === 'lesson'
+      ? 'hub'
+      : route === 'task'
+        ? deck?.menu || 'quiz'
+        : route
 function frame(body, keep = false) {
   const navKey = setNavKey(),
     y = keep ? window.scrollY : 0
@@ -148,9 +153,11 @@ function frame(body, keep = false) {
 function go(name, keep = false) {
   if (busy) return
   if (S.exam && name !== 'exam') name = 'exam'
+  setCourseLink(name)
   route = name
   const view = {
     hub: hubHome,
+    lesson: lessonView,
     more: moreHome,
     plan: home,
     quiz: quizHome,
