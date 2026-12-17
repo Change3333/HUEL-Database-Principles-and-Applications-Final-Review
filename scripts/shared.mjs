@@ -3,6 +3,7 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
 import vm from 'node:vm'
+import { assignLessons } from './lesson-map.mjs'
 
 export const root = fileURLToPath(new URL('../', import.meta.url))
 export const full = (p) => path.resolve(root, p)
@@ -89,6 +90,7 @@ export function loadBank() {
       x.ids.every((k) => qs[k] || (sql[k] && sql[k].kind !== 'manual')),
       x.title,
     )
+  assignLessons({ lessons, days, qs, sql })
   return { qs, sql, chap, days, lessons, exams, pages, schemas, mainids, nfitems }
 }
 export function makePack(remote = false) {
@@ -97,7 +99,10 @@ export function makePack(remote = false) {
   const wasm = fs.readFileSync(full('node_modules/sql.js/dist/sql-wasm.wasm')).toString('base64')
   const workerSrc =
     read('node_modules/sql.js/dist/sql-wasm.js') + '\n;\n' + read('src/judge.js').replace('__WASM__', wasm)
-  const reviewScript = files.map((k) => read('src/' + k + '.js')).join('\n;\n')
+  const algebra = read('src/algebra.js').replace('__ALGEBRA_STYLE__', () =>
+    JSON.stringify(read('src/algebra.css')),
+  )
+  const reviewScript = [...files.map((k) => read('src/' + k + '.js')), algebra].join('\n;\n')
   const reviewStyle = ['base', 'mobile', 'learn'].map((f) => read('src/' + f + '.css')).join('\n')
   for (const code of [workerSrc, reviewScript]) {
     new vm.Script(code)

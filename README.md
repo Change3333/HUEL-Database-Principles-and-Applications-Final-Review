@@ -1,25 +1,38 @@
 # 河南财经政法大学《数据库原理与应用》期末复习资料
 
-**[从第 1 章第 1 节开始学](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/#lesson-100)**　·　[打开学习首页](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/)　·　[60 节跟课目录](docs/跟课目录.md)　·　[下载离线版](https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review/releases/latest/download/HUEL-DB-Review.html)
+**[从第 1 章开始学](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/#lesson-100)**　·　[打开学习首页](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/)　·　[60 节跟课目录](docs/跟课目录.md)　·　[下载离线版](https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review/releases/latest/download/HUEL-DB-Review.html)
 
 第一次接触数据库也可以直接开始。先在一张学生表里找到安澜的学号，分清一行和一列，再试两道随堂题。学到第三章时，点一次「运行查询」就能看到自己的第一条 SQL 返回了什么。
 
 学生自编，非官方。覆盖第 1～6 章，**60 节讲解、260 道自编练习**。手机、电脑都能用，打开即学，无需登录或安装 MySQL。新浏览器从第 1 章、0 / 60 节开始。
+
+**[试一试关系代数](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/#lesson-205)**　从两份名单算并、差、交和笛卡儿积。第 6 讲看选择与投影，第 7 讲通过连接找回姓名，第 8 讲修改必选课，观察除法的结果。各章开场对应老师的第〇讲。练习、错题与巩固题可以直接回到相应讲解。
 
 <p>
   <img src="docs/images/desktop.png" alt="桌面学习首页，学生表和第 1 章的课程目录，进度为零" width="75%">
   <img src="docs/images/mobile.png" alt="手机学习首页，可切换学习、刷题、SQL、安排和更多" width="23%">
 </p>
 
+<details>
+<summary>看一眼演示效果，试着找出没选 C1 的学生</summary>
+
+打开[第 5 讲的补充演示](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/#lesson-205)，点「选择 σ」预览下一讲的筛行。下面 5 条选课记录里，有 2 条课号是 C1，两列都还在。再切到投影 π，看看只留下学号会发生什么。
+
+<img src="docs/images/algebra.png" alt="选择 σ 令课号等于 C1，原表五行两列，结果两行两列，原表中的匹配行用绿色标注" width="560">
+
+学完 [第 7 讲](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/#lesson-207) 后点「没选某门课」，从全体学生里减去选过 C1 的人，按学号连回学生表查姓名。改动一条选课记录，再看谁会出现在结果里。
+
+</details>
+
 ## 每次学一节
 
 1. **看课件和讲解。** 每节标有老师的 PPT 页码，点「老师的 PPT」或「配套讲稿」可以打开课程仓库。先读问题，再用小表逐步比较每种操作的结果。
-2. **马上练。** 第一节读完后点「读完，练 2 题」，选完就看解析。SQL 可以先改例子，再独立写一遍。试运行不计分。需要休息时用「标为已读，稍后练」留下进度。
+2. **马上练。** 开场读完后点「读完，练 2 题」，选完就看解析。SQL 可以先改例子，再独立写一遍。试运行不计分。需要休息时用「标为已读，稍后练」留下进度。
 3. **当天和隔天再做。** 在[四天安排](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/#plan)里找「当天巩固」和「隔天回顾」。同一道题出现在另一组时会重新记录。看完并提交本节随堂题才记作完成，答错的题可以在「错题本」再练。手机的错题本在「更多」里。
 
 ### 按章查找
 
-| 第一节入口 | 学习内容 | 动手试一试 |
+| 开场入口 | 学习内容 | 动手试一试 |
 | --- | --- | --- |
 | [第 1 章 · 绪论](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/#lesson-100) | 5 节 · 数据、数据库、数据模型和三级模式 | 看整表、看一行、看一列，再添一名学生 |
 | [第 2 章 · 关系数据库](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/#lesson-200) | 11 节 · 码、完整性、关系代数和关系演算 | 切换选择、投影、连接与除法，看行列如何变化 |
@@ -71,7 +84,7 @@ SQL 专项和模拟卷合计 56 道书写题，其中 46 道自动验证，10 �
 
 ## 手机、离线和进度
 
-<p><a href="https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/#lesson-100"><img src="docs/images/start.png" alt="扫码进入第一章第一节，公开资料入口" width="164"></a><br>用手机扫码，从第一节开始。这个链接只指定课节，不含学习记录。</p>
+<p><a href="https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/#lesson-100"><img src="docs/images/start.png" alt="扫码进入第一章开场，公开资料入口" width="164"></a><br>用手机扫码，直接打开第一章。这个链接只指定课节，不含学习记录。</p>
 
 - **手机或电脑**直接[打开网页版](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/)。iPhone 可以在 Safari 中选择「分享」→「添加到主屏幕」。
 - **离线使用**请在电脑上[下载单文件版](https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review/releases/latest/download/HUEL-DB-Review.html)，用 Edge 或 Chrome 打开。自编讲解、题库和 SQL 引擎都在 HTML 里。访问原课件和讲稿需要联网。[完整下载包和校验值](https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review/releases/latest)也可单独获取。

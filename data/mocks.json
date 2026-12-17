@@ -326,7 +326,7 @@
     "n": 22
   },
   "PA23": {
-    "ch": 2,
+    "ch": 3,
     "type": "判断",
     "t": "SQL 的普通 SELECT Sdept FROM Student 总与关系代数投影一样自动去重。",
     "o": [

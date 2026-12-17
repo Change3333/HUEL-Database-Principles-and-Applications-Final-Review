@@ -23,6 +23,80 @@ function studyRun(bank, body) {
   return vm.runInNewContext(src + '\n;' + body, context)
 }
 
+test('Every question opens a specific taught lesson, even in a review or mock', async () => {
+  const db = await getBank()
+  const { assignLessons } = await import('../scripts/lesson-map.mjs')
+  const items = { ...db.qs, ...db.sql }
+  assert.equal(Object.keys(items).length, 260)
+  const lessons = new Map(db.lessons.map((b) => [b.id, b]))
+  for (const [k, q] of Object.entries(items)) {
+    assert(lessons.has(q.lessonId), k)
+    for (const p of q.earlier || []) assert(p < q.lessonId && lessons.has(p), k)
+  }
+  assert.equal(items['L2-08'].lessonId, 208)
+  assert.equal(items['L6-24'].lessonId, 604)
+  assert.equal(items.A1.lessonId, 503)
+  assert.equal(items.T17.lessonId, 311)
+  for (const [s, q] of [
+    [205, 'L2-08'],
+    [205, 'L2-06'],
+    [206, 'L2-09'],
+    [302, 'A1'],
+    [303, 'T17'],
+    [603, 'L6-24'],
+  ]) {
+    const copy = structuredClone(db)
+    copy.lessons.find((b) => b.id === s).ids.push(q)
+    assert.throws(() => assignLessons(copy), /提前/)
+  }
+  const early = structuredClone(db)
+  early.days[0].reviews[0].ids.push('T4')
+  assert.throws(() => assignLessons(early), /提前/)
+  const unknown = structuredClone(db)
+  unknown.qs['L1-99'] = {}
+  assert.throws(() => assignLessons(unknown), /核对讲次/)
+  const wrongChapter = structuredClone(db)
+  wrongChapter.qs.PA23.ch = 2
+  assert.throws(() => assignLessons(wrongChapter), /速查章节/)
+})
+
+test('A repeated product question offers set comparisons only in lesson five', async () => {
+  const db = await getBank()
+  studyRun(
+    db,
+    `
+    const info = k => qs[k] || sql[k]
+    const lnk = (ch, id) => 'review-' + id
+    assert.equal(exerciseReference('L2-05', groupById.get(201)), '')
+    assert.match(exerciseReference('L2-05', groupById.get(205)), /review-201.*start="sets" level="5"/)
+    assert.equal(algebraExample(201),'')
+  `,
+  )
+})
+
+test('Teacher numbering, migrated attempts and stale decks stay aligned', async () => {
+  const db = await getBank()
+  studyRun(
+    db,
+    `
+    assert.equal(whereLabel(groupById.get(200)),'第 2 章 · 开场')
+    assert.equal(whereLabel(groupById.get(205)),'第 2 章 · 第 5 讲')
+    assert.equal(whereLabel(groupById.get(210)),'第 2 章 · 小结')
+    assert.equal(answerKey(208,'L2-08'),answerKey(205,'L2-08'))
+    assert.equal(answerKey(503,'A1'),answerKey(302,'A1'))
+    assert.equal(answerKey(604,'L6-24'),answerKey(603,'L6-24'))
+    const keys=course.flatMap(b=>b.ids.map(k=>answerKey(b.id,k)))
+    assert.equal(keys.length,new Set(keys).size)
+    assert.equal(compatibleGroup({groupId:205,ids:['L2-07','L2-08','L2-13']}),false)
+    assert(compatibleGroup(groupById.get(205)) && compatibleGroup({groupId:205,ids:groupById.get(205).ids}))
+    assert.match(algebraExample(205),/start="sets" level="5"/)
+    assert.match(algebraExample(207),/start="join" level="7"/)
+    assert.match(algebraExample(208),/start="divide" level="8"/)
+    assert.equal(algebraExample(204),'')
+  `,
+  )
+})
+
 test('60 lessons start at chapter 1, cover all slide ranges and are directly linked in the course directory', async () => {
   const db = await getBank()
   const directory = read('docs/跟课目录.md')
@@ -113,6 +187,10 @@ test('Every step table is aligned and every student-facing example points to a l
     bank,
     `
   assert.equal(Object.keys(walkthroughs).length,32)
+  assert.notEqual(walkthroughs[604],walkthroughs[605])
+  assert(!walkthroughs[604][2].some(row=>row[0]==='去传递依赖'))
+  assert.equal(walkthroughs[605][2].at(-1)[0],'去传递依赖')
+  assert(!JSON.stringify(walkthroughs[206]).includes('SELECT '))
   for(const examples of [walkthroughs,workedSQL,queries]){
     for(const id of Object.keys(examples)) assert(groupById.get(+id)?.ch)
   }

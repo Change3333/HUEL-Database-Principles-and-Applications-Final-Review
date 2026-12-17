@@ -9,18 +9,35 @@ const course = schedule.flat()
 const groupById = new Map(course.map((b) => [b.id, b]))
 const dayOf = (b) => schedule.findIndex((a) => a.includes(b))
 const readKey = (id) => '0-' + (10000 + id)
-const answerKey = (id, k) => '1-' + id + k.charCodeAt(0) + k.slice(1).replace('-', '').padStart(4, '0')
+// Retain existing item marks across lesson moves without merging spaced repetitions.
+const movedFrom = { '208:L2-08': 205, '503:A1': 302, '604:L6-24': 603 }
+const answerKey = (id, k) =>
+  '1-' + (movedFrom[id + ':' + k] || id) + k.charCodeAt(0) + k.slice(1).replace('-', '').padStart(4, '0')
 const pinKey = (id) => '2-' + (10000 + id)
 const hasRead = (b) => !b.ch || S.done[readKey(b.id)] === true
 const pendingIds = (b) => b.ids.filter((k) => !S.done[answerKey(b.id, k)])
 const completed = (b) => hasRead(b) && !pendingIds(b).length
 const inChapter = (ch) => lessons.filter((b) => b.ch === ch)
-const lessonNum = (b) => (b.id % 100) + 1
+const lessonNum = (b) => b.id % 100
+const lessonMark = (b) =>
+  !lessonNum(b) ? '开场' : !groupById.has(b.id + 1) ? '小结' : String(lessonNum(b)).padStart(2, '0')
 const dayLabel = (i) => (i < 4 ? '第 ' + (i + 1) + ' 天' : '巩固 ' + (i - 3))
 const duration = (m) =>
   m < 60 ? m + ' 分钟' : Math.floor(m / 60) + ' 小时' + (m % 60 ? ' ' + (m % 60) + ' 分' : '')
 const whereLabel = (b) =>
-  b.ch ? '第 ' + b.ch + ' 章 · 第 ' + lessonNum(b) + ' 节' : dayLabel(dayOf(b)) + ' · ' + b.slot
+  b.ch
+    ? '第 ' + b.ch + ' 章 · ' + (/^\d+$/.test(lessonMark(b)) ? '第 ' + lessonNum(b) + ' 讲' : lessonMark(b))
+    : dayLabel(dayOf(b)) + ' · ' + b.slot
+const compatibleGroup = (p) => {
+  if (!p?.groupId) return true
+  const b = groupById.get(p.groupId)
+  return (
+    !!b &&
+    Array.isArray(p.ids) &&
+    p.ids.every((k) => b.ids.includes(k)) &&
+    pendingIds(b).every((k) => p.ids.includes(k))
+  )
+}
 let selectedChapter = 0
 let lessonId = 100
 let fromSchedule = false
@@ -93,6 +110,7 @@ function beginGroup(id, replay = false) {
   if (
     !replay &&
     S.practice?.groupId === id &&
+    compatibleGroup(S.practice) &&
     nextInfo(S.practice) &&
     missing.every((k) => S.practice.ids.includes(k))
   ) {
@@ -136,7 +154,7 @@ function groupRow(b, plan = false) {
   const act = b.ch ? 'openLesson(' + b.id + ',' + plan + ')' : 'beginGroup(' + b.id + ')'
   return `<div class="groupRow ${done ? 'rowDone' : ''} ${b.ch ? '' : 'reviewRow'}" data-group="${b.id}">
    <button type="button" class="lessonRow" onclick="${act}">
-    <span class="rowNumber">${done ? icon('check') : b.ch ? String(lessonNum(b)).padStart(2, '0') : icon('plan')}</span>
+    <span class="rowNumber">${done ? icon('check') : b.ch ? lessonMark(b) : icon('plan')}</span>
     <span class="rowMain"><b>${b.ch ? '' : b.slot + ' · '}${escapeHtml(b.title)}</b><small>${b.ch ? 'PPT ' + b.ppt + ' 页　·　' : ''}${b.mins} 分钟　·　${text}</small></span>
     ${icon('arrow')}</button>
     ${b.ch && hasRead(b) ? btn(done ? '重练' : '继续练', 'beginGroup(' + b.id + ')', 'soft little') : ''}
@@ -163,7 +181,7 @@ function hubHome(keep = false) {
   const goText = !b
     ? '打开闭卷模拟'
     : fresh
-      ? '从第一节开始'
+      ? '从第一章开始'
       : b.ch && !hasRead(b)
         ? '继续学习'
         : b.ch

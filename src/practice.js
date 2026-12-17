@@ -73,6 +73,11 @@ function saveDeck() {
   storeNow()
 }
 function resumePractice() {
+  if (S.practice?.groupId && !compatibleGroup(S.practice)) {
+    const id = S.practice.groupId
+    if (groupById.has(id)) return beginGroup(id)
+    return go('hub')
+  }
   if (S.practice && S.practice.ids.every((k) => all.includes(k))) {
     deck = S.practice
     go('task')
@@ -155,7 +160,7 @@ function letterPanel(k) {
     r = deck.now[k]
   return `<div class="wrap">${tag(q.type)}${tag(display(k), 'bdg')}${deck.order?.[k] ? tag('选项随机', 'bdg') : ''}<span class="push">${flagButton(k)}</span></div>
  <p class="stem">${fmt(q.t)}</p>${options(k, pick, !!r)}
- ${r ? `<div id="explanation" class="feedback ${r.ok ? '' : 'bad'}"><strong>${r.ok ? '答对了' : '再想一想'}　参考答案 ${renderKey(q)}</strong><p>${fmt(q.e)}</p><div class="wrap mt">${lnk(q.ch, q.sec, '第 ' + q.ch + ' 章 · ' + q.tag)}${btn('再答一遍', 'retryOne()', 'little') + btn((deck.groupId && deck.at === deck.ids.length - 1 ? '本组小结 ' : '下一题 ') + icon('arrow'), 'nextTask()', 'pri little')}</div></div>` : `<div class="spread mt"><span class="caption">${q.type === '多选' ? '需要选出全部正确项' : deck.groupId || deck.menu === 'hub' ? '点选后立即判分' : '可先改选，提交后显示解析'}</span>${(deck.groupId || deck.menu === 'hub') && q.type !== '多选' ? '' : btn('提交答案', 'gradeQ()', 'pri', !pick)}</div>`}`
+ ${r ? `<div id="explanation" class="feedback ${r.ok ? '' : 'bad'}"><strong>${r.ok ? '答对了' : '再想一想'}　参考答案 ${renderKey(q)}</strong><p>${fmt(q.e)}</p><div class="wrap mt">${lnk(q.ch, q.lessonId, '第 ' + q.ch + ' 章 · ' + q.tag)}${btn('再答一遍', 'retryOne()', 'little') + btn((deck.groupId && deck.at === deck.ids.length - 1 ? '本组小结 ' : '下一题 ') + icon('arrow'), 'nextTask()', 'pri little')}</div></div>` : `<div class="spread mt"><span class="caption">${q.type === '多选' ? '需要选出全部正确项' : deck.groupId || deck.menu === 'hub' ? '点选后立即判分' : '可先改选，提交后显示解析'}</span>${(deck.groupId || deck.menu === 'hub') && q.type !== '多选' ? '' : btn('提交答案', 'gradeQ()', 'pri', !pick)}</div>`}`
 }
 function saveDraft(k, v) {
   deck.draft[k] = v
@@ -236,7 +241,7 @@ function sqlPanel(k) {
    show === 1
      ? `<div class="feedback neutral"><b>先从这里想</b><p>${fmt(q.hint)}</p>${typeof q.count === 'number' ? '<small>原始数据预期 ' + q.count + ' 行，' + q.size + ' 列。</small>' : ''}</div>`
      : show === 2
-       ? `<div class="sep"><div class="spread"><h3>一种参考写法</h3>${lnk(q.ch, q.sec)}</div>${refCode(q)}
+       ? `<div class="sep"><div class="spread"><h3>一种参考写法</h3>${lnk(q.ch, q.lessonId)}</div>${refCode(q)}
  ${man ? '<div class="wrap mt">' + btn('要点都写对了', 'manualJudge(true)', 'pri little') + btn('有遗漏，重练', 'manualJudge(false)', 'little') + '</div>' : ''}
  <p class="caption mt">${deck.groupId ? '看示例不计作答。写完后再验证或对照要点自评。' : '提前看参考的题会留在错题本，能独立重写后可取消标记。'}</p></div>`
        : ''
@@ -385,7 +390,8 @@ function practice(keep = false) {
         "go('" + menu + "')",
       ),
     ) +
-      `<div class="cols2"><section class="card"><div class="spread mb"><span class="up">第 ${at + 1} / ${ids.length} 题</span>${lnk(q.ch, q.sec, '回看本章考点')}</div>
+      `<div class="cols2"><section class="card"><div class="spread mb"><span class="up">第 ${at + 1} / ${ids.length} 题</span>${lnk(q.ch, q.lessonId, '回看本章考点')}</div>
+      ${exerciseReference(k)}
  ${qs[k] ? letterPanel(k) : sqlPanel(k)}
  <div class="spread sep">${btn('上一题', 'gotoTask(' + (at - 1) + ')', '', at === 0)}${btn('本轮小结', 'finishPractice()', 'flat')}${btn(at === ids.length - 1 ? '完成本轮' : (now[k] ? '下一题' : '先跳过') + ' ' + icon('arrow'), 'nextTask()', 'soft')}</div>
  <details ${S.notes[k] ? 'open' : ''}><summary>写下一次要检查的地方</summary><textarea maxlength="500" class="notes" aria-label="错题笔记" rows="3" placeholder="例如　保留没有选课的人时，数右表 Cno，别用 COUNT(*)。" oninput="saveNote('${k}',this.value)">${escapeHtml(S.notes[k] || '')}</textarea></details></section>
@@ -445,7 +451,7 @@ function errorHome(keep = false) {
        i,
      ) => `<div class="qrow"><div class="qmain"><span class="qlabel">${display(k)}　·　${(S.attempt[k]?.bad || 0) + ' 次未通过'} ${S.flags[k] ? '· 已标记' : ''}</span><p>${escapeHtml(info(k).t.slice(0, 120))}</p>
  ${S.notes[k] ? '<p class="rust mt">笔记　' + fmt(S.notes[k]) + '</p>' : ''}
- <div class="detail mt">${lnk(info(k).ch, info(k).sec, '回看考点', '')}${S.flags[k] ? btn('取消标记', "markFlag('" + k + "')") : ''}</div></div>${btn('重练', 'runErr(' + i + ')', 'little')}</div>`,
+ <div class="detail mt">${lnk(info(k).ch, info(k).lessonId, '回看考点', '')}${S.flags[k] ? btn('取消标记', "markFlag('" + k + "')") : ''}</div></div>${btn('重练', 'runErr(' + i + ')', 'little')}</div>`,
    )
    .join('')}</section>`
      : empty('这一组暂时没有错题', '跟着第一章开始学习，练习中可以主动标记拿不准的题目。')

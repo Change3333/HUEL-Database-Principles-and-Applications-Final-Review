@@ -264,7 +264,7 @@ function reportView() {
        v = r.answers[k] || ''
      return `<details class="sep" ${it.ok ? '' : 'open'}><summary>${tag(it.failed ? '需复核' : it.ok ? '通过' : v ? '未通过' : '未答', it.ok ? 'tag' : 'label')}　${i + 1}. ${escapeHtml(q.t.slice(0, 74))}${q.t.length > 74 ? '…' : ''} ${r.flags[k] ? '· 标记' : ''}</summary>
  <p class="stem">${fmt(q.t)}</p>${qs[k] ? options(k, v, true) + `<div class="feedback neutral">你的答案　<b>${escapeHtml(v || '空白')}</b>　　参考答案　<b>${renderKey(q)}</b><p>${fmt(q.e)}</p></div>` : structure(q.seed, false) + `<p class="sub mt">你的作答</p><pre>${escapeHtml(v || '空白')}</pre><p class="sub">${escapeHtml(it.msg)}</p><h4 class="mt">参考解</h4>${refCode(q)}`}
- <div class="wrap mt">${flagButton(k)}${lnk(q.ch, q.sec)}${btn('单独重练', "start(['" + k + "'],'单题重练','exams')", 'little')}</div></details>`
+ <div class="wrap mt">${flagButton(k)}${lnk(q.ch, q.lessonId)}${btn('单独重练', "start(['" + k + "'],'单题重练','exams')", 'little')}</div></details>`
    })
    .join('')}</section>`,
   )

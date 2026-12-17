@@ -82,8 +82,11 @@ const display = (k) =>
       ? '第 ' + qs[k].ch + ' 章 · 第 ' + qs[k].n + ' 题'
       : '模拟 ' + k[1] + ' · 第 ' + qs[k].n + ' 题'
     : k + ' · ' + sql[k].name
-const lnk = (ch, sec, desc = '回看考点', cls = 'pill') =>
-  btn(escapeHtml(desc) + ' ' + icon('arrow'), 'gotoCh(' + Number(ch) + ')', cls)
+const lnk = (ch, id, desc = '回看考点', cls = 'pill') => {
+  const b = groupById.get(id)
+  if (!b?.ch) return btn(escapeHtml(desc) + ' ' + icon('arrow'), 'gotoCh(' + Number(ch) + ')', cls)
+  return btn('回看' + whereLabel(b) + ' ' + icon('arrow'), 'openLesson(' + b.id + ')', cls)
+}
 const navs = [
   ['hub', '分章学习'],
   ['plan', '四天安排'],

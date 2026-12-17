@@ -236,7 +236,32 @@
 .lessonRow:focus-visible {
   outline: none;
 }
+.lessonPrereq {
+  font-size: 13px;
+  color: #365e55;
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  background: #f2f8f5;
+  border-radius: 10px;
+}
+.lessonAlgebra {
+  margin: 10px 0 16px;
+  padding: 2px;
+  border: 1px solid #cfdfd6;
+  background: #f5f9f7;
+  border-radius: 12px;
+}
+.lessonAlgebra summary {
+  padding: 10px;
+  color: #095f53;
+  font-size: 14px;
+  font-weight: 650;
+}
+.lessonAlgebra db-algebra {
+  margin: 0;
+}
 .rowNumber {
+  white-space: nowrap;
   display: grid;
   place-items: center;
   height: 38px;

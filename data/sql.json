@@ -6,7 +6,7 @@
     "ref": "CREATE TABLE Student_A (\n  Sno CHAR(9) PRIMARY KEY,\n  Sname VARCHAR(20) NOT NULL UNIQUE,\n  Ssex CHAR(2),\n  Sage SMALLINT,\n  Sdept VARCHAR(20) DEFAULT '未分配',\n  CHECK (Ssex IN ('男','女')),\n  CHECK (Sage BETWEEN 15 AND 45)\n);",
     "hint": "逐列写类型，再检查非空、唯一、范围和默认值。",
     "e": "UNIQUE 不自动代表非空。省略 Sdept 时使用默认值，显式写 NULL 和省略不同。",
-    "ch": 3,
+    "ch": 5,
     "kind": "build",
     "order": false,
     "seed": 0,

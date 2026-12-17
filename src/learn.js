@@ -255,6 +255,43 @@ function pauseLesson(id) {
   go(fromSchedule ? 'plan' : 'hub')
   toast('已记下阅读进度，可随时回来练题。')
 }
+function algebraExample(id) {
+  const start = { 205: 'sets', 206: 'select', 207: 'join', 208: 'divide', 210: 'anti' }[id]
+  if (!start) return ''
+  return `<db-algebra compact start="${start}" level="${id % 100 || 9}"></db-algebra>`
+}
+function exerciseReference(k, group) {
+  const q = info(k)
+  const related = q.earlier || []
+  const rel = related.length
+    ? `<div class="wrap lessonPrereq">先修讲解　${related.map((id) => btn(whereLabel(groupById.get(id)), 'openLesson(' + id + ')', 'flat little')).join('')}</div>`
+    : ''
+  const modes = {
+    // The product is introduced alone in lesson 1, then compared with set operations in lesson 5.
+    'L2-05': group?.id === 205 ? 'sets' : null,
+    'L2-07': 'sets',
+    'L2-13': 'sets',
+    'L2-08': 'both',
+    'L2-03': 'select',
+    'L2-04': 'project',
+    'L2-24': 'project',
+    'L2-06': 'join',
+    'L2-14': 'join',
+    'L2-09': 'divide',
+    'L2-23': 'divide',
+    D3: 'anti',
+    T12: 'anti',
+    D5: 'divide',
+    B6: 'both',
+  }
+  const mode = modes[k]
+  const level = group?.ch === 2 ? group.id % 100 || 9 : 9
+  const demo = mode
+    ? `<details class="lessonAlgebra"><summary>${mode === 'anti' ? '分六步看没选课的学生' : '用选课表演示运算'}</summary><db-algebra compact start="${mode}" level="${level}"></db-algebra></details>`
+    : ''
+  const back = group && group.id !== q.lessonId ? `<div class="wrap mb">${lnk(q.ch, q.lessonId)}</div>` : ''
+  return back + rel + demo
+}
 function lessonView() {
   const b = groupById.get(lessonId)
   if (!b?.ch) return go('hub')
@@ -283,6 +320,7 @@ function lessonView() {
      <h2 class="lessonHook">${escapeHtml(b.hook)}</h2>
      <p>${fmt(b.body)}</p>
      <div class="caseText"><b>举个例子</b><p>${fmt(b.example)}</p></div>
+     ${algebraExample(b.id)}
      ${extraWalk(b)}
      ${demoBox(b.id)}${sampleBox(b.id)}
      <section class="lessonAction"><div class="up">趁现在，动手试一遍</div>
@@ -323,6 +361,7 @@ function linkedPlay(keep = false) {
    <div class="spread lessonTop"><div class="up">${whereLabel(b)}${b.ch ? ' · 随堂练习' : ''}</div>${back}</div>
    <div class="cols2"><section class="card">
     <div class="spread mb"><h2>${escapeHtml(b.title)}</h2><span class="unit">${at + 1} / ${ids.length}</span></div>
+    ${exerciseReference(k, b)}
     ${qs[k] ? letterPanel(k) : sqlPanel(k)}
     <div class="spread sep">${btn('上一题', 'gotoTask(' + (at - 1) + ')', 'little', !at)}
     ${btn('本组小结', 'finishPractice()', 'flat little')}
