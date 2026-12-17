@@ -2,7 +2,7 @@
 
 学生自编的非官方复习工具，覆盖第 1～6 章。用 **30 分钟** 做一次诊断，再按错题补概念、写 SQL，最后换两套表结构做闭卷模拟。
 
-**[下载离线刷题版](https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review/releases/latest/download/HUEL-DB-Review.html)**　·　[在线读复习手册](docs/复习手册.md)　·　[下载 MySQL 练习库](https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review/releases/latest/download/mysql-practice.sql)　·　[手机与电脑同步](docs/sync.md)
+**[打开网页版，直接刷题](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/)**　·　[下载离线版](https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review/releases/latest/download/HUEL-DB-Review.html)　·　[复习手册](docs/复习手册.md)　·　[MySQL 练习库](https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review/releases/latest/download/mysql-practice.sql)　·　[自建双端同步](docs/sync.md)
 
 <p>
   <img src="docs/images/desktop.png" alt="电脑端首页，展示分章进度、SQL 专项、错题本和每天的复习任务" width="75%">
@@ -11,12 +11,14 @@
 
 ## 第一次用
 
-1. **在电脑上**下载 `HUEL-DB-Review.html`，用 Edge 或 Chrome 打开。网页、题目和 SQL 引擎都在这个文件里，断网也能刷，无需安装数据库、登录或配置密钥。
+1. **手机或电脑**都可以直接[打开网页版](https://change3333.github.io/HUEL-Database-Principles-and-Applications-Final-Review/)，无需登录、安装数据库或配置密钥。iPhone 用户可以在 Safari 里点「分享」→「添加到主屏幕」。
 2. 进入「闭卷模拟」→「起点诊断」，独立完成 14 道客观题和 3 道 SQL。交卷后看解析，把猜对的题也标记一下。
 3. 回到「七天安排」按任务练习。在「错题本」重做，给自己留一句能指出错误原因的笔记。
 4. 练完点「进度备份」→「下载进度备份」。浏览器按本地环境保存记录，移动文件、换浏览器或清理站点数据都可能影响读取。用同版本的 JSON 备份可以合并记录，未交卷的计时和当前练习轮次不会随文件迁移。
 
-**在手机上**可以直接读[复习手册](docs/复习手册.md)。要在 iPhone 和电脑之间自动接着刷，请按[个人同步版说明](docs/sync.md)单独部署。离线文件没有公共同步服务器，手机的文件预览器也可能无法运行网页脚本。
+**需要断网使用时**，请先在电脑上[下载离线版](https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review/releases/latest/download/HUEL-DB-Review.html)，用 Edge 或 Chrome 打开。网页、题库和 SQL 引擎都在同一个 HTML 文件里。
+
+**网页版的进度只保存在当前浏览器里。** 网页版、离线文件和其他设备的进度各自独立。可以通过「进度备份」手动迁移，也可以按[个人同步版说明](docs/sync.md)自建站点进行自动同步。
 
 ## 练什么
 
@@ -63,7 +65,7 @@
 
 ## 本地构建
 
-使用 Node.js 22.12 或更高版本和 npm。只想刷题可以直接用上方的下载链接。
+使用 Node.js 22.12 或更高版本和 npm。只想刷题可以直接用上方的网页链接。
 
 ```sh
 git clone https://github.com/Change3333/HUEL-Database-Principles-and-Applications-Final-Review.git
@@ -73,6 +75,8 @@ npm run check
 ```
 
 构建产物在 `dist/`。`npm test` 会校验题库引用、SQL 参考解和常见错误解、候选码、进度合并、加密与同步接口。修改题目或提交修正前，可以先读[贡献说明](CONTRIBUTING.md)。
+
+要更新 GitHub Pages，运行 `npm run build:pages`，将 `dist/pages/` 中的 `index.html`、`apple-touch-icon.png` 和 `.nojekyll` 发布到 `gh-pages` 分支根目录。网站使用该分支，单独推送 `main` 不会更新网页。请勿发布个人同步版的 `.local/` 或 `.deploy/`。
 
 | 目录 | 内容 |
 | --- | --- |

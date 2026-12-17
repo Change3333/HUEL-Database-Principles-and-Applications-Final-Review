@@ -1,7 +1,7 @@
 function localPanel() {
   const popup = $('pop')
   popup.innerHTML = `<div class="spread"><h2>进度备份</h2>${btn('关闭', "$('pop').close()", 'little')}</div>
- <p class="sub mt">当前是离线版。进度保存在此设备的当前浏览器中，换位置或清理浏览数据可能让记录不可见。换设备时在这里导出和导入同一版本的 JSON。</p>
+ <p class="sub mt">${location.protocol === 'file:' ? '离线文件的进度保存在当前浏览器中，移动文件可能让记录不可见。' : '网页版的进度只保存在当前浏览器中，不会自动同步到其他设备。'} 清理浏览数据或换设备前，请先下载备份，再在新设备上导入同一版本的 JSON。</p>
  <div class="wrap mt">${btn('下载进度备份', 'exportState()', 'pri') + btn('选择进度文件', "$('localInput').click()")}
  <input hidden id="localInput" type="file" accept=".json,application/json" onchange="loadState(this.files[0]);this.value=''"></div>
  <p class="sub mt">备份包含答题记录、标记、计划、笔记、SQL 草稿和已交卷成绩。正在进行的练习轮次与计时不随文件迁移。只导入自己保存的文件。</p>
@@ -14,7 +14,7 @@ function sourceHome() {
     head('资料与说明', '河南财经政法大学《数据库原理与应用》期末复习资料 · 学生自编') +
       `<div class="column">
  <section class="card"><h3>进度与错题</h3>
- <p class="sub mt">${withCloud ? '本实例由部署者管理。配对码持有人可以读取和修改进度，切换设备前请确认已经同步。' : '当前是离线版。练习和草稿保存在本浏览器，建议每天结束后导出一次。'} 请自行保管进度文件。</p>
+ <p class="sub mt">${withCloud ? '本实例由部署者管理。配对码持有人可以读取和修改进度，切换设备前请确认已经同步。' : '练习记录和 SQL 草稿只保存在当前浏览器，建议每天结束后导出一次。'} 请自行保管进度文件。</p>
  <div class="wrap mt">${btn(withCloud ? '同步与换机' : '进度备份', 'openCloud()', 'pri') + btn('导出错题与笔记', 'exportMistakes()', '', !errors().length)}</div></section>
  <section class="card"><h3>怎么练</h3><p class="mt">范围为第 1 至 6 章。先做 30 分钟诊断，再按七天安排补薄弱部分。章节练习包含单选和判断，SQL 题需要自己写。模拟卷的时间、题量、分值与参考答案均为自测设计。正式考试以当学期课程通知为准。</p>
  <div class="wrap mt">${btn('七天安排', "go('plan')", 'little') + btn('考点速查', "go('guide')", 'little') + btn('开始诊断', "askExam('D')", 'soft little')}</div></section>
